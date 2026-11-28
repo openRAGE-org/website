@@ -1,6 +1,6 @@
 # OpenRAGE website
 
-Source of <https://two-play.github.io/openRAGE/>, built with [Zola](https://www.getzola.org) (one binary, no other tools).
+Source of <https://openrage.dev>, built with [Zola](https://www.getzola.org) (one binary, no other tools).
 
 | What | Where |
 |---|---|
@@ -9,23 +9,28 @@ Source of <https://two-play.github.io/openRAGE/>, built with [Zola](https://www.
 | New page | add `content/<name>.md` with `title` and `description` in the front matter |
 | Layout | `templates/` |
 | CSS, theme toggle, release links | `static/` |
-| Screenshots | `../docs/images/` (copied to `static/images/` at build time, not committed here) |
+| Screenshots | `docs/images/` in the [main repository](https://github.com/Two-Play/openrage) (copied to `static/images/` at build time, not committed here) |
+| Licence data | `crates/openrage-app/src/third_party_licenses.json` in the main repository (copied to `data/` at build time) |
 
 Markdown supports GitHub-style alerts (`> [!NOTE]`, `> [!WARNING]`) and `{{ <downloads /> }}` for the
 download buttons of the latest release.
 
 ## Preview locally
 
-Install Zola (the version is pinned in [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)), e.g. the
+Install Zola (the version is pinned in [`.github/workflows/pages.yml`](.github/workflows/pages.yml)), e.g. the
 release binary from <https://github.com/getzola/zola/releases>, then:
 
 ```sh
-mkdir -p site/static/images && cp docs/images/*.png site/static/images/
-cd site && zola serve          # http://127.0.0.1:1111, reloads on save
+# OPENRAGE = your checkout of https://github.com/Two-Play/openrage
+mkdir -p static/images && cp "$OPENRAGE"/docs/images/*.png static/images/
+mkdir -p data && cp "$OPENRAGE"/crates/openrage-app/src/third_party_licenses.json data/
+zola serve          # http://127.0.0.1:1111, reloads on save
 ```
 
 ## Checks and deployment
 
-The *Website* workflow runs on every pull request that touches `site/`: `zola check` (content, internal links;
-external links only warn), `zola build`, and `check_site.py` (links, anchors, alt texts, titles in the built HTML).
-Pushes to `main` also deploy the site to GitHub Pages. Site-only changes do not run the Rust CI.
+The *Website* workflow runs on every pull request: `zola check` (content, internal links; external links only
+warn), `zola build`, and `check_site.py` (links, anchors, alt texts, titles in the built HTML). Pushes to `main`
+also deploy the site to GitHub Pages at <https://openrage.dev> (`static/CNAME`). The screenshots and licence data
+come from the main repository's `develop` branch; after they change there, run the workflow by hand
+(*Actions → Website → Run workflow*).
