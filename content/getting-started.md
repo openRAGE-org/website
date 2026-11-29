@@ -10,7 +10,7 @@ toc = true
 
 ## Download a release
 
-Ready-made builds for **Linux** (x86-64, glibc 2.35 or newer), **Windows** (x86-64) and, as a preview, **macOS**
+Ready-made builds for **Linux** (x86-64: AppImage, Flatpak or `.tar.gz`), **Windows** (x86-64) and, as a preview, **macOS**
 (Apple silicon) are on the [releases page](https://github.com/Two-Play/openrage/releases/latest).
 
 {{ <downloads /> }}
@@ -20,17 +20,47 @@ Ready-made builds for **Linux** (x86-64, glibc 2.35 or newer), **Windows** (x86-
 
 ### Linux
 
-Unpack the archive and start the GUI, or `openrage` for the command line. The archive also holds `openrage.desktop`
-and `openrage.png` for a menu entry. Newer releases also come as an **AppImage**: make it executable and start it.
+Three formats for x86-64; all hold the GUI, the command line and the example plugins.
 
-From 0.5 there is also a **Flatpak** (`openrage-*-x86_64.flatpak`). It installs a menu entry, and OpenRAGE plugins
-(`.orp`) and OpenIV packages (`.oiv`) then open in OpenRAGE with a double-click. It keeps its settings apart from the
-other downloads, in `~/.var/app/io.github.Two_Play.OpenRAGE`. The command line runs with
-`flatpak run --command=openrage io.github.Two_Play.OpenRAGE`.
+| Format | Good for | Start |
+|---|---|---|
+| **AppImage** | most distributions: one file, nothing to install | the file itself |
+| **Flatpak** | a menu entry, `.oiv` and `.orp` files open with a double-click | application menu |
+| **Archive** (`.tar.gz`) | glibc 2.35 or newer, a folder you manage yourself | `./openrage-gui` |
+
+#### AppImage
+
+Make the file executable and start it; it opens the GUI. `--cli` in front of the arguments runs the command line
+instead:
+
+```
+chmod +x openrage-*-x86_64.AppImage
+./openrage-*-x86_64.AppImage
+./openrage-*-x86_64.AppImage --cli ls x64a.rpf
+```
+
+If it does not start because FUSE is missing, start it with `--appimage-extract-and-run`.
+
+#### Flatpak
+
+Installing the bundle also fetches the runtime it needs (`org.freedesktop.Platform`) from Flathub. Afterwards
+OpenRAGE is in the application menu, and OpenRAGE plugins (`.orp`) and OpenIV packages (`.oiv`) open in it with a
+double-click.
 
 ```
 flatpak install --user openrage-*-x86_64.flatpak
+flatpak run io.github.Two_Play.OpenRAGE
+flatpak run --command=openrage io.github.Two_Play.OpenRAGE ls x64a.rpf
 ```
+
+The Flatpak may read the whole file system, so it finds games in other Steam libraries, Flatpak Steam, Heroic or
+Lutris and can write next to them. It keeps its settings and keys apart from the other formats, in
+`~/.var/app/io.github.Two_Play.OpenRAGE`; set up the game once more after switching formats.
+
+#### Archive
+
+Unpack it and start the GUI, or `openrage` for the command line. `openrage.desktop` and `openrage.png` in the
+archive add a menu entry if you like.
 
 ```
 tar -xzf openrage-*-linux-x86_64.tar.gz
@@ -38,7 +68,9 @@ cd openrage-*-linux-x86_64
 ./openrage-gui
 ```
 
-To check the download, put `SHA256SUMS.txt` next to it:
+#### Check the download
+
+Put `SHA256SUMS.txt` next to the file you downloaded:
 
 ```
 sha256sum --check --ignore-missing SHA256SUMS.txt
@@ -111,7 +143,8 @@ your own copy of the game: check the game folder and click **Derive keys**. For 
   The key blob is decrypted with the key from *your* executable and checked against `common.rpf` before it is used.
   Keys set up before for another GTA V folder are tried first: if they open this game's archives, no key blob is
   needed.
-- The keys are cached once, at `~/.config/openrage/gtav.keys` (Linux), `%APPDATA%\openrage\gtav.keys` (Windows) or
+- The keys are cached once, at `~/.config/openrage/gtav.keys` (Linux; Flatpak:
+  `~/.var/app/io.github.Two_Play.OpenRAGE/config/openrage/gtav.keys`), `%APPDATA%\openrage\gtav.keys` (Windows) or
   `~/Library/Application Support/openrage/gtav.keys` (macOS),
   and the game folder is remembered. To add or switch games later: **File → Switch game…**
 
