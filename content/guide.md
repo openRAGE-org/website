@@ -28,7 +28,11 @@ With several games set up, OpenRAGE first shows a small window that asks which o
 - **Views:** the buttons above the list (or View → List, Icons, Large icons; Ctrl+1, Ctrl+2, Ctrl+3) show the files
   as a list with columns or as icons. In the icon views the arrow keys move left, right, up and down.
 - **Filter:** the funnel button above the list (Ctrl+Shift+F) opens a field that narrows the list to names containing
-  the text; Esc clears and closes it.
+  the text; Esc or the × in the field clears and closes it.
+- **Selecting several files:** Ctrl+click adds or removes a row, Shift+click takes everything up to it, Ctrl+A takes
+  all. A plain click goes back to one row. *Extract…* and *Extract as* work on the whole selection.
+- **Legend:** Help → Legend… explains the marks, the words of the Info column, the icons and the file types. The
+  coloured stripe, the type and the Info of a row say the same in a tooltip.
 - **Text size:** View → Text size (or Settings → Appearance) makes text, list rows and icons smaller or larger, in
   every window.
 
@@ -54,13 +58,27 @@ What each format looks like is described in [Viewing files](@/viewers.md).
 
 ### Extracting
 
-**Extract…** saves files, folders or whole archives. It runs in the background, can be cancelled, and its output
-matches OpenIV's.
+**Extract…** saves files, folders or whole archives, also several selected at once into one folder. It runs in the
+background, can be cancelled, and its output matches OpenIV's. What could not be extracted is listed at the end; the
+rest still arrives.
+
+**Extract as** (context menu and File menu) converts on the way out:
+
+| Entry | Result |
+|---|---|
+| Textures as PNG… / as DDS… | every texture dictionary becomes a folder named after it, with one image per texture |
+| Metadata as XML… | every metadata file becomes `name.ymap.xml` |
+| Models as glTF… | every model becomes `name.glb` with its textures inside |
+| Everything that can be converted… | all of the above |
+
+It works on the selection, on one row or on the open folder, and goes down into folders and archives. Files of a kind
+without a converter are extracted as they are, and the summary says how many.
 
 ## Menus and keyboard
 
 Every action is in the menu bar (File, Edit, View, Go, Help) with its shortcut. Right-click a file for the actions that
-apply to it: open, view, extract, export, replace, rename, delete, copy name or path.
+apply to it: open, view, extract, export, replace, rename, delete, duplicate to the `mods` folder, copy name or path.
+File → *Open game folder in file manager* shows the game folder in your system's file manager.
 
 The other windows have right-click menus too:
 
@@ -85,7 +103,9 @@ The other windows have right-click menus too:
 
 ## Search
 
-The magnifier in the toolbar (or Ctrl+F) opens the search field; Enter searches, Esc folds it away again.
+The magnifier in the toolbar (or Ctrl+F) opens the search field; Enter searches, Esc or the × in the field folds it
+away again. Selecting a hit shows the same preview as the file does in its folder, also for files inside nested
+archives.
 
 OpenRAGE keeps a search index of the whole game. It is built once in about 30 seconds; after a game update only the
 archives that changed are read again.
@@ -111,11 +131,20 @@ Typing `?query` into the address bar searches as well; Back returns to the resul
 - **Appearance:** the theme (light, dark or system), the accent colour (a preset or any colour of your own), the text
   size and the file view;
 - **Game:** *Switch game…*, *Add or change a game…* and whether to ask at start;
-- **Behaviour:** whether the history opens in its own window and whether the mods overlay is shown;
+- **Behaviour:** whether the history opens in its own window, whether the mods overlay is shown, whether a copy of a
+  game archive is kept before it is changed in place, and on Linux whether the window is opened on X11 (see
+  [dropping files on Linux](#dropping-files-on-linux));
 - **Plugins** (also Tools → Plugins…): installing, which are on, their permissions, the plugin folder; see
   [plugins](#plugins).
 
 The sun/moon button in the toolbar switches the theme quickly.
+
+### Dropping files on Linux
+
+In a Wayland session OpenRAGE opens its window on Wayland, where files dragged from a file manager do not arrive yet
+(the window library has no file drops on Wayland). To drop files, turn on Settings → Behaviour → *Open the window on
+X11 instead of Wayland* and restart, or start once with `OPENRAGE_X11=1`. The window then runs through XWayland, which
+can look less sharp with fractional scaling. In an X11 session, on Windows and on macOS drops work as they are.
 
 ## Plugins
 

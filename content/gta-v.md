@@ -48,8 +48,9 @@ Both editions use RPF7 archives and the same `mods` folder. Where they differ:
 | Models | `.ydr`, `.yft`, `.ydd` | view complete vehicles and peds, export glTF and openFormats; OBJ import (Enhanced, preview) | [Models](@/viewers.md#models), [Modding](@/modding.md#models-preview) |
 | Animations | `.ycd` | play on peds, vehicles and props | [Animations](@/viewers.md#animations) |
 | Audio | `.awc` | play, export WAV | [Audio](@/viewers.md#audio) |
+| Audio data | `.rel` | entries with their type; common sound types decoded | [Audio data](@/viewers.md#audio-data-rel) |
 | Metadata | `.ymap`, `.ytyp`, `.ymt`, `.ymf`, `.pso`, `.meta` | view as XML; PSO edits in `.oiv` packages | [Metadata](@/viewers.md#metadata-xml) |
-| Maps | `.ymap` | objects in 3D, export glTF | [Maps](@/viewers.md#maps) |
+| Maps | `.ymap`, the whole world | objects in 3D, export glTF; fly through the map of the game | [Maps](@/viewers.md#maps) |
 | Cutscenes | `.cut` | play the whole scene through the cutscene camera | [Cutscenes](@/viewers.md#cutscenes) |
 | Collisions, paths, nav meshes | `.ybn`, `.ynd`, `.yvr`, `.ywr`, `.ynv` | view in 3D; collisions export glTF and import from OBJ (Enhanced) | [Collisions](@/viewers.md#collisions-paths-and-nav-meshes) |
 | Particles | `.ypt` | effects, emitters, models and textures | [Particles](@/viewers.md#particles) |

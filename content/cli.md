@@ -21,11 +21,22 @@ openrage find adder.yft                        # search all archives of the game
 openrage extract common.rpf/data/cargens.meta -o out/
 openrage extract x64a.rpf -o out/              # whole archive
 openrage extract some.rpf -o out/ --expand-archives
+openrage extract a.ytd b.yft data/ -o out/     # several paths into one folder
+openrage extract adder.ytd adder.yft -o out/ --as all   # convert: png, dds, xml, glb or all (PNG, XML and glTF)
 openrage index                                 # build / update the search index
 openrage search weapon_pistol                  # names + full text, shows matching lines
 openrage search 0xB779A091                     # hash lookup
 openrage search Pegassi --lang american        # game text in another language (or `all`)
+openrage search adder --json                   # with archive, path inside it, offset and stored size
 ```
+
+With `--as`, texture dictionaries become a folder of images, metadata files `name.xml` and models `name.glb`; files
+without a converter are written as they are.
+
+The index (`openrage index`) is an SQLite file. Its `entries` table has, besides `vpath` (the path from the game
+folder), the path inside the archive (`inner_path`), the byte `offset` of the entry's stored data from the start of
+the archive file on disk and its `stored_size`, so a byte position in an archive can be mapped to the file stored
+there. An index built by an older version is rebuilt on the next `openrage index`.
 
 GTA IV works with the same commands: point `--game` at its folder (the Steam folder `Grand Theft Auto IV` or the `GTAIV`
 folder inside it) and run `keys` once, which takes the archive key from your `GTAIV.exe`.
@@ -79,6 +90,8 @@ openrage model …/adder.yft --export adder.glb                  # glTF with emb
 openrage model …/adder.yft --render adder.png [--yaw 1.2]      # software-rendered image
 openrage export-openformats …/prop_x.ydr -o out/              # OpenIV openFormats: .odr/.oft/.odd/.otd + .mesh, .skel, .dds
 openrage audio x64/audio/sfx/RADIO_02_POP.rpf/alright.awc --export out/   # sounds → .wav
+openrage audio x64/audio/audio_rel.rpf/config/game.dat151.rel          # audio data: kind, entries, entry types
+openrage audio x64/audio/audio_rel.rpf/config/game.dat151.rel --find adder   # also --entries, --entry NAME
 openrage clips x64c.rpf/anim/ingame/clip_move_.rpf/move_m@generic.ycd     # clips of a .ycd
 openrage clips …/clip_car.rpf/gameplay@vehicles@….#cd      # clips of a GTA VI .#cd
 openrage model …/a_m_y_hipster_01.ydd --render pose.png --anim "…/move_m@generic.ycd:walk@0.5"

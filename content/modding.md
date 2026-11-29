@@ -19,14 +19,41 @@ OpenRAGE starts read-only, like OpenIV.
 
 - **Read-only → Editing** in the toolbar (or Edit → Unlock editing…) unlocks changes, once per session.
 - The bar above the list says whether you look at an original game archive or at its copy in `mods`.
-- Changing an original archive copies it to `mods` first; your game files stay untouched.
+- Changing an original archive copies it to `mods` first; your game files stay untouched, unless you choose
+  [*Copy here* inside an original archive](#dropping-files).
 
 ## Editing archives
 
 Inside an archive:
 
-- **Import…**, or drop files onto the list
+- **Import…**, or drop files onto the list (see below)
 - **Replace…**, **Rename…**, **New folder…** and **Delete**
+
+### Dropping files
+
+Dropping files or folders from your file manager onto the list asks where they go:
+
+| Choice | What happens |
+|---|---|
+| **Copy to the mods folder** | the files go to the same place below `mods` (inside an archive: into its copy there, made on the first change) |
+| **Copy here** | the files go exactly where you dropped them: into the game folder, or into the archive you are looking at |
+
+*Copy here* inside one of the game's own archives changes that archive in place. A copy of the original is kept once
+in `mods/.openrage/originals` (it can be as large as the archive; Settings → Behaviour turns the copy off), and Undo
+takes the change back either way. If `mods` already holds a copy of the archive, the game loads that copy, so the
+change goes there.
+
+> [!WARNING]
+> A changed original archive is loaded by GTA V only with a mod loader (as for the `mods` folder), is undone by the
+> launcher's file verification, and is a risk in GTA Online. Use the `mods` folder unless you have a reason not to.
+
+Several dropped files are one step in the history: one Undo takes them all out. On Linux with Wayland, see
+[dropping files on Linux](@/guide.md#dropping-files-on-linux).
+
+### Duplicate to the mods folder
+
+Right-click a game file, folder or archive → **Duplicate to mods folder** copies it to the same path below `mods`, ready
+to be changed there.
 
 ### Fast, even for large archives
 
