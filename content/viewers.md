@@ -60,11 +60,18 @@ software fallback.
 | **Materials** | Every shader with a readable name; hide it or give it a colour — paint the car |
 | **Animation** | Play clips from clip dictionaries: search, play, scrub, speed, loop |
 | Compass | The game's X/Y/Z axes; click a letter to look along that axis |
+| **Grid** | A floor grid through the origin (cells sized to the model) and the X, Y and Z axes in red, green and blue; the choice is kept |
 
 ### Export
 
 **Export glTF…** writes a binary glTF 2.0 file (`.glb`) with one node per shown part and the textures embedded.
-Blender and most other 3D tools open it directly.
+Blender and most other 3D tools open it directly. Several models at once: select them and use *Extract as → Models as
+glTF…* (see [Extracting](@/guide.md#extracting)).
+
+- Vehicle wheels carry the body's tyre material; interior textures come from the shared interior dictionaries.
+- The games' vertex colours are not a surface colour (baked light and masks), so they are stored as the custom
+  attribute `_RAGE_COLOR` instead of `COLOR_0`, which viewers would multiply into the texture.
+- Surfaces the game draws at run time (dials, screens) have no texture.
 
 **Export openFormats…** (right-click a `.ydr`, `.yft`, `.ydd` or `.ytd`) writes OpenIV's text formats: `.odr`
 (drawable), `.oft` (fragment), `.odd` (drawable dictionary) or `.otd` (texture dictionary), with the meshes (`.mesh`),
@@ -92,6 +99,21 @@ multi-channel stream.
 - **Play** (or double-click, or Space) plays it; clicking the waveform jumps.
 - **Save WAV…** and **Extract…** write 16-bit `.wav` files, like OpenIV.
 
+### Audio data (`.rel`)
+
+GTA V's audio configuration files (`x64/audio/audio_rel.rpf/config`, also in DLC archives) say what the sound engine
+does with the recordings: sound definitions (`sounds.dat54.rel`), game data such as vehicles and weapons
+(`game.dat151.rel`), speech, curves, categories, the dynamic mixer and synthesizers.
+
+- Selecting one shows what kind of file it is, how many entries and wave packs it has and its most frequent entry types.
+- The preview lists the entries (name, or `hash_XXXXXXXX` where only the hash is stored, type and size) with a search
+  field. The search also finds an entry by its real name: `adder` finds the car's settings in `game.dat151.rel`.
+- A picked entry shows its decoded fields. Types that are not decoded yet show the references the file marks in them
+  and their bytes.
+
+Read-only. Decoded in full are the common sound types of `dat54` (simple, wrapper, looping, sequential, multitrack,
+streaming, randomized and switch sounds, sound sets and lists) and the plain list types of `dat151`.
+
 ### Supported
 
 PCM and IMA ADPCM (GTA V Legacy), MPEG audio (GTA V Enhanced), single sounds and multi-channel streams, and Rockstar's
@@ -107,7 +129,19 @@ Files that are XML text already (`handling.meta`, `vehicles.meta`, `.xml`, …) 
 
 The file as a tree — entities, archetypes, cutscene objects — labelled with type and name
 (`CEntityDef #3 · dt1_tc_ufocore`, `CHandlingData #2 · ADDER`). The selected node's values show as a table with readable names
-(`fTotalDuration` → *Total duration*). A filter finds names and values anywhere in the file.
+(`fTotalDuration` → *Total duration*). A filter finds names and values anywhere in the file, also a name where only
+its hash is written.
+
+- **Summary:** under the header, what the file is and its key figures: for a map file the entities by detail level,
+  interiors and extents; for an archetype file the archetypes and the dictionaries they use; for vehicle, ped, handling
+  and weapon lists the entries and their names.
+- **Explained values:** a hash shows its name where it is known, numeric flags list their set bits, and fields with a
+  known unit say so (`lodDist` in metres, positions as x, y, z).
+- **Links:** a value that names another file (a model, a texture, clip or physics dictionary, a map or archetype file)
+  has *Open*: the model opens in the viewer, the dictionary in the main window, the map in 3D. The context menu also
+  has *Show in folder* and *Search for this name*.
+- **Lists as tables:** a list of structures of one type offers *Show as table*, with a column per field, sorting by a
+  click on a header and a filter.
 
 ### XML
 
@@ -122,6 +156,10 @@ for XML text files the button reads **Edit as text** and opens the file itself f
 - Saving XML back into the game files will come later.
 
 ## Maps
+
+**Tools → Map of the game (3D)…** shows the world around the camera for GTA V, GTA IV and GTA VI: fly through it and
+the surroundings load as you go. For GTA V and GTA IV this is the detailed near field (about 250 m around the camera);
+the distant low-detail world is not drawn.
 
 A map placement file (`.ymap`) opens in the metadata window with **Show in 3D**: every object the file places, with its
 model and textures, interiors included.
