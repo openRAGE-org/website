@@ -139,8 +139,9 @@
       var badge = el.querySelector(".os-badge");
       if (badge) badge.hidden = false;
     });
-    document.querySelectorAll(".os-buttons a[data-os], .downloads [data-os] .btn").forEach(function (a) {
-      var mine = (a.getAttribute("data-os") || a.closest("[data-os]").getAttribute("data-os")) === userOS;
+    // Only each system's main button; the other Linux formats (`.alt`) stay secondary.
+    document.querySelectorAll(".os-buttons [data-os] .btn:not(.alt), .os-buttons a[data-os], .downloads [data-os] .btn:not(.alt)").forEach(function (a) {
+      var mine = a.closest("[data-os]").getAttribute("data-os") === userOS;
       a.classList.toggle("btn-primary", mine);
       a.classList.toggle("btn-secondary", !mine);
     });
@@ -269,6 +270,8 @@
       }
       var byKind = {
         linux: find(/linux.*\.tar\.gz$/i),
+        appimage: find(/\.AppImage$/i),
+        flatpak: find(/\.flatpak$/i),
         windows: find(/windows.*\.zip$/i),
         macos: find(/macos.*\.tar\.gz$/i),
         sums: find(/SHA256SUMS/i)
@@ -288,7 +291,9 @@
         }
       });
       var hero = document.querySelector("[data-os-download]");
-      if (hero && userOS && byKind[userOS]) hero.href = byKind[userOS].browser_download_url;
+      // Linux: the AppImage, the format that runs on most distributions without setup.
+      var main = { linux: byKind.appimage || byKind.linux, windows: byKind.windows, macos: byKind.macos };
+      if (hero && userOS && main[userOS]) hero.href = main[userOS].browser_download_url;
       document.querySelectorAll("[data-release-info]").forEach(function (el) {
         el.hidden = false;
       });
