@@ -106,6 +106,8 @@ openrage natives natives.json                  # native names for script disasse
 openrage rdr2-keys --dump RDR2.dmp <RDR2>      # RDR2 archive keys from a memory dump of the running game
 openrage rdr2-keys --file secrets.bin <RDR2>   # … or from a key file
 openrage rdr2-names <RDR2>                     # find RDR2 file names in the game's files (cached)
+openrage gta6-names --download                 # GTA VI: download a list of more file names (see the GTA VI page)
+openrage --game <GTA VI> gta6-names --count    # GTA VI: how many files have a name, without and with the list
 openrage rpf8 --list <RDR2>/common_0.rpf       # RDR2 archive contents
 openrage rpf8 --text <RDR2>                    # read every RDR2 text table (.yldb)
 openrage rpf8 --meta <RDR2>                    # convert all RDR2 metadata (.ymap, .ytyp, .ymt, .ymf) to XML

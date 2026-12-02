@@ -141,9 +141,47 @@ sets the speed. In the whole map, details are loaded where the camera is, as the
 
 ## Names
 
-Archives store hashes of their files' names. OpenRAGE finds the names in the executable, in the game's metadata, in the
-files themselves and, once the search index is built, in all the other archives. Files whose name is not known are
-listed under `entries/`.
+Archives store hashes of their files' names, not the names themselves. OpenRAGE finds the names in the executable, in
+the game's metadata, in the files themselves and, once the search index is built, in all the other archives. Files whose
+name is not known are listed under `entries/`, with their number and hash.
+
+### A list of more names
+
+On its own, OpenRAGE names about a third of the files. A list of paths can name more: a text file with one path per
+line (`platform:/data/…`, a path or a plain name; empty lines and lines starting with `#` are skipped). A path from the
+list is only used when it matches the hash stored for a file, so a wrong line does no harm, and nothing in the game is
+changed.
+
+OpenRAGE ships no list. A contributor collected one in their repository:
+[`rpf9-names.txt`](https://github.com/bosseurdinternet/openrage/blob/7d4641fd86ddda6a166fd27e377d34c293a253eb/dictionaries/rpf9-names.txt)
+(about 1.7 MB). With it, the files with a name go up from 35 % to 41 % of the game; almost all textures and most
+animations get their names:
+
+| Archive | Named without the list | With the list |
+|---|---|---|
+| All archives | 435,594 of 1,255,039 (34.7 %) | 511,655 (40.8 %) |
+| `textures.rpf` | 3.1 % | 99.4 % |
+| `anim.rpf` | 71.5 % | 90.9 % |
+| `audio.rpf` | 0 % | 32.8 % |
+| `pack/story000/story000.rpf` | 10.8 % | 23.1 % |
+
+When a GTA VI game is opened for the first time, OpenRAGE asks whether to download it. Later, use
+**Settings → Behaviour**: **Download list…** fetches exactly the version linked above (checked by its SHA-256),
+**Choose name list…** uses a file of your own, **Remove** goes back to OpenRAGE's own names. A list applies to archives
+opened after it was chosen.
+
+On the command line:
+
+```
+openrage gta6-names --download
+openrage gta6-names --list my-names.txt
+openrage gta6-names --no-list
+openrage --game <GTA VI> gta6-names --count
+```
+
+`--count` shows, per archive, how many files have a name, without and with the list (`--only data.rpf` limits it,
+`--json` prints JSON). The environment variable `OPENRAGE_GTA6_NAMES` takes the place of the chosen list; set to an
+empty value, no list is used.
 
 ## Command line
 
