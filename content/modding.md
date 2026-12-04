@@ -289,6 +289,18 @@ list says so, with the same button; dismiss it with ✕ (remembered for that gam
 OpenRAGE understands the `mods` folder of OpenIV.asi, where a file at `mods/<path>` replaces `<path>` in the game. It
 never changes that layout; it only shows what it means.
 
+### A loader for the mods folder
+
+The game only reads the `mods` folder through a plugin that loads it (`OpenIV.asi`, `OpenRPF.asi` or
+`RageOpenV.asi`) and an ASI loader. When a GTA V has files in `mods` but lacks one of the two, a hint above the file
+list says so. **Download and install** fetches what is missing from its authors' GitHub releases, checked by SHA-256:
+
+- [RageOpenV](https://github.com/Chiheb-Bacha/RageOpenV) 1.0 (GPL-3.0), which loads the `mods` folder;
+- [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) 10.1.2 (MIT), as `dinput8.dll`.
+
+Neither comes with OpenRAGE. The files go into the game folder as one step in **History**, so **Undo** removes them
+again; a file that is already there is left alone. ✕ hides the hint for that game.
+
 ### Mods overlay
 
 **Mods** in the toolbar shows the game the way it sees itself:

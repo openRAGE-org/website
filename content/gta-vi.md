@@ -13,7 +13,7 @@ features_intro = "Everything is read from your own copy of the game. Nothing in 
 screenshots_title = "Screenshots"
 screenshots_intro = "OpenRAGE showing files of GTA VI. Click a picture to enlarge it, arrow keys browse."
 status_title = "At a glance"
-status_intro = "What OpenRAGE reads today. Scripts (`.#script`), particle effects (`.#pt`) and texture volumes are not read yet."
+status_intro = "What OpenRAGE reads today. Scripts (`.#script`) show only their header (sizes, counts, imported scripts); texture volumes are not read yet."
 
 # Pictures are files in static/.
 [extra.hero]
@@ -93,8 +93,8 @@ status = "view, export glTF"
 
 [[extra.formats]]
 what = "Animations"
-files = "`.#cd`"
-status = "play"
+files = "`.#cd`, `.#ad`; `.#pm` motions"
+status = "play; motions with name and length"
 
 [[extra.formats]]
 what = "Textures"
@@ -108,8 +108,23 @@ status = "view in 3D"
 
 [[extra.formats]]
 what = "Metadata, game text"
-files = "`.#mt`, `.#typ`, `.#ldbmt` and others"
+files = "`.#mt`, `.#typ`, `.#ldbmt`, `.#as`, `.#ascd` and others"
 status = "read as XML, search"
+
+[[extra.formats]]
+what = "Height maps and masks"
+files = "`.#hdat`, `.#msk`"
+status = "view as pictures, north up"
+
+[[extra.formats]]
+what = "Particles, rigs, motion matching"
+files = "`.#pt`, `.#rd`, `.#mmd`, `.#fd`"
+status = "list by name, with their bones"
+
+[[extra.formats]]
+what = "Ray-tracing structures"
+files = "`.#bdr`, `.#bft`, `.#bdd`"
+status = "open the model of the same name"
 
 [[extra.formats]]
 what = "Sounds, videos"

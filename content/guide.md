@@ -1,6 +1,6 @@
 +++
 title = "Explorer and search"
-description = "The OpenRAGE explorer: folder tree, preview, viewer windows, menus and keyboard shortcuts, the search across the whole game, settings and plugins."
+description = "The OpenRAGE explorer: folder tree, file list and its groups, favourites, preview, viewer windows, menus and keyboard shortcuts, the search across the whole game, settings, updates, the log and plugins."
 
 [extra]
 docs = true
@@ -19,26 +19,46 @@ With several games set up, OpenRAGE first shows a small window that asks which o
 
 ## The window
 
+### Toolbar and action bar
+
+- The **top bar** holds Back, Forward and Up, the address bar, the search and the edit mode switch
+  (*Read-only* / *Editing*).
+- The **action bar** below it has icons for the file list: new folder, import, replace, rename, delete, extract,
+  open in viewer, undo, and fold or show all groups. Actions that do not apply to the selection are greyed out. On its
+  right: **Mods**, **Changes**, **History**, **Install .oiv…**, the theme switch and the settings.
+
 ### Folder tree and file list
 
-- The folder tree shows the game folder. Archives, including archives inside archives, open like folders.
-- The file list is sortable and shows a format icon for each file (textures, models, maps, data, audio, scripts …).
+- The folder tree shows the game folder. Archives, including archives inside archives, open like folders. A folder
+  has an expand arrow only if it holds folders or archives.
+- The file list is sortable and shows a format icon for each file (textures, models, maps, data, audio, scripts …);
+  Windows programs (`.exe`) show their own icon. View → File icons switches between *Colourful* icons and *Line
+  drawings*.
 - Files that contain other files (texture dictionaries, audio containers) carry a badge on their icon.
-- The **address bar** has clickable breadcrumbs. Click the free space (or press Ctrl+L) to type a path.
+- **Groups:** the list is grouped by file type: folders first, archives second, then the other types. A click on a
+  heading such as *Archive (24)* folds that group away or shows it again, in the list and in the icon views.
+  View → Group by (or Settings → Appearance) switches to *Category* or *Nothing*; View → *Fold all groups* and *Show
+  all groups* do it at once. Search results and the history keep their own order.
+- The **address bar** has clickable breadcrumbs. The `›` after a place opens a menu of the folders and archives in
+  it, to go there directly. Click the free space (or press Ctrl+L) to type a path.
+- The **status bar** says how many items are shown and, with a selection, how many are selected and their total size.
 - **Views:** the buttons above the list (or View → List, Icons, Large icons; Ctrl+1, Ctrl+2, Ctrl+3) show the files
   as a list with columns or as icons. In the icon views the arrow keys move left, right, up and down.
 - **Filter:** the funnel button above the list (Ctrl+Shift+F) opens a field that narrows the list to names containing
   the text; Esc or the × in the field clears and closes it.
 - **Selecting several files:** Ctrl+click adds or removes a row, Shift+click takes everything up to it, Ctrl+A takes
   all. A plain click goes back to one row. *Extract…* and *Extract as* work on the whole selection.
-- **Legend:** Help → Legend… explains the marks, the words of the Info column, the icons and the file types. The
-  coloured stripe, the type and the Info of a row say the same in a tooltip.
+- **Legend:** Help → Legend… opens a window with four tabs, *File types*, *Folders*, *Marks* and *Info column*: every
+  icon, mark and word of the Info column with what it means. The file types stand under the icon they are shown with.
+  The filter field narrows every tab. The coloured stripe, the type and the Info of a row say the same in a tooltip.
 - **Text size:** View → Text size (or Settings → Appearance) makes text, list rows and icons smaller or larger, in
   every window.
 
 ### Preview and info panel
 
-- Selecting a file shows it in the preview: text in a fixed-width font, images, 3D models, sounds, or a hex dump.
+- Selecting a file shows it in the preview: text in a fixed-width font, textures and pictures (`.png`, `.jpg`, `.dds`,
+  …), 3D models, sounds, the icon of a Windows program, or a hex dump. F9 (or View → Preview pane) hides and shows the
+  preview.
 - The info panel lists the file's details: type, size, version, format, mip levels, meshes, triangles …
 - A texture dictionary previews up to 16 of its textures at once; a drawable dictionary shows all its objects side by side.
 
@@ -55,6 +75,23 @@ With several games set up, OpenRAGE first shows a small window that asks which o
   directly. Right-click → *Open with system app* opens a read-only copy in your default program.
 
 What each format looks like is described in [Viewing files](@/viewers.md).
+
+### Favourites
+
+The **Favourites** menu keeps places of the open game: folders, archives, folders inside archives and single files.
+
+- **Favourites → Add this place** (Ctrl+D) saves the folder or archive on show. **Add to favourites** (with a star) in
+  the context menu of the file list and the folder tree saves a row: into *Favourites* itself, one of the three
+  folders used last, or **Choose folder…**, where you pick a folder or type a new one. Folders nest: `Cars / Sports`
+  makes *Sports* inside *Cars*.
+- A click on a favourite opens it. A saved file opens its folder with the file selected.
+- **Favourites → Manage…** shows the favourites as a tree. Double-click opens one; pick a favourite or a folder to
+  rename it, move it to another folder, move it up or down, or remove it. Removing a folder asks whether its favourites
+  go with it or move up.
+- **Favourites → Import from OpenIV…** reads OpenIV's `Favorites.xml`. Its folders become favourite folders, and
+  each place is found in the open game even if OpenIV's game folder was elsewhere; places already saved are skipped.
+
+Favourites are kept per game in `settings.conf`.
 
 ### Extracting
 
@@ -76,7 +113,7 @@ without a converter are extracted as they are, and the summary says how many.
 
 ## Menus and keyboard
 
-Every action is in the menu bar (File, Edit, View, Go, Help) with its shortcut. Right-click a file for the actions that
+Every action is in the menu bar (File, Edit, View, Go, Favourites, Mods, Tools, Help) with its shortcut. Right-click a file for the actions that
 apply to it: open, view, extract, export, replace, rename, delete, duplicate to the `mods` folder, copy name or path.
 File → *Open game folder in file manager* shows the game folder in your system's file manager.
 
@@ -96,6 +133,8 @@ The other windows have right-click menus too:
 | Ctrl+L | Type a path |
 | Ctrl+F | Search |
 | Ctrl+Shift+F | Filter the list |
+| Ctrl+D | Add this place to the favourites |
+| F9 | Hide or show the preview |
 | Ctrl+1 / Ctrl+2 / Ctrl+3 | List / icons / large icons |
 | F2 / Delete | Rename / delete (in edit mode) |
 | Ctrl+Z | Undo |
@@ -126,18 +165,24 @@ Typing `?query` into the address bar searches as well; Back returns to the resul
 
 ## Settings
 
-**Settings** (gear button, File → Settings… or Ctrl+,) has four tabs:
+**Settings** (gear button, File → Settings… or Ctrl+,) has four tabs, each divided into sections:
 
-- **Appearance:** the theme (light, dark or system), the accent colour (a preset or any colour of your own), the text
-  size and the file view;
-- **Game:** *Switch game…*, *Add or change a game…* and whether to ask at start;
-- **Behaviour:** whether the history opens in its own window, whether the mods overlay is shown, whether a copy of a
-  game archive is kept before it is changed in place, and on Linux whether the window is opened on X11 (see
-  [dropping files on Linux](#dropping-files-on-linux));
+- **Appearance:** *Colours* (the theme: light, dark or system; the accent colour: a preset or any colour of your own),
+  *Text* (the text size) and *File list* (list or icons, the file icons, how the list is grouped);
+- **Game:** *Open game* (*Switch game…*, *Add or change a game…*) and *At start* (whether to ask which game to open);
+- **Behaviour:**
+  - *Windows*: whether the history opens in its own window, and on Linux whether the window is opened on X11 (see
+    [dropping files on Linux](#dropping-files-on-linux));
+  - *Mods*: whether a copy of a game archive is kept before it is changed in place, and whether the mods
+    overlay is shown;
+  - *Updates*: whether OpenRAGE looks for a new version at start and whether pre-releases count (see
+    [Updates](#updates));
+  - *Log*: how much goes into the [log file](#log-file);
+  - *GTA VI names*: a list of file names for GTA VI (see [GTA VI](@/gta-vi.md#names));
 - **Plugins** (also Tools → Plugins…): installing, which are on, their permissions, the plugin folder; see
   [plugins](#plugins).
 
-The sun/moon button in the toolbar switches the theme quickly.
+The sun/moon button in the action bar switches the theme quickly.
 
 ### Dropping files on Linux
 
@@ -145,6 +190,22 @@ In a Wayland session OpenRAGE opens its window on Wayland, where files dragged f
 (the window library has no file drops on Wayland). To drop files, turn on Settings → Behaviour → *Open the window on
 X11 instead of Wayland* and restart, or start once with `OPENRAGE_X11=1`. The window then runs through XWayland, which
 can look less sharp with fractional scaling. In an X11 session, on Windows and on macOS drops work as they are.
+
+## Updates
+
+When a new version is out, a notice above the file list offers **Update now**, then **Restart now**. **Help → Check
+for updates…** asks at any time. How it works and what it does with each kind of download: see
+[Updating](@/getting-started.md#updating).
+
+## Log file
+
+OpenRAGE writes what it does and what went wrong to `openrage.log`: in `~/.local/state/openrage/logs` on Linux, and in
+OpenRAGE's cache folder on Windows and macOS. **Help → Open log** opens it, **Help → Show log folder** shows the folder;
+please attach the log when you report a problem. At 1 MB the file becomes `openrage.old.log`, so at most about 2 MB are
+kept. It holds no file contents and no keys.
+
+**Settings → Behaviour → Log** sets how much is written: **Off (no log)**, **Errors only**, **Errors and warnings**, **Normal**, **Detailed (debug)** or **Everything (trace)**. For a
+single start, `OPENRAGE_LOG=debug` (or another level) overrides it.
 
 ## Plugins
 
