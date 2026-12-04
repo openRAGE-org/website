@@ -151,6 +151,17 @@ openrage mods                                  # files in the OpenIV mods folder
 openrage mods --changes [--deep]               # every added/removed/modified entry
 ```
 
+## Updating
+
+```
+openrage update                                # download and install the newest release (checked by SHA-256)
+openrage update --check                        # only tell whether there is a newer version
+openrage update --pre                          # pre-releases count as well
+```
+
+The AppImage and unpacked release folders are updated in place; the Flatpak and versions you built yourself are only
+told about the new version. See [Updating](@/getting-started.md#updating).
+
 ## Plugins
 
 ```

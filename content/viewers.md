@@ -1,6 +1,6 @@
 +++
 title = "Viewing files"
-description = "What OpenRAGE shows for each GTA V format: textures, models, animations, audio, metadata as XML, maps, cutscenes, collisions, paths, particles, scripts, Scaleform movies, videos and game text."
+description = "What OpenRAGE shows for each GTA V format: textures, models, animations, audio, metadata as XML, maps, cutscenes, collisions, paths, particles, scripts, Scaleform movies, videos, pictures and game text."
 
 [extra]
 docs = true
@@ -51,16 +51,46 @@ rotate, scroll to zoom.
 ### The viewer window
 
 Double-click a model to open it in the viewer. It renders on the GPU (Vulkan, DirectX 12, Metal or OpenGL) with a
-software fallback.
+software fallback. The controls follow OpenIV's viewer; **F1** shows all of them on a help page in the window.
 
-| Tab or control | What it does |
+| Keys | What they do |
 |---|---|
-| Orbit / **Fly** (F) | Drag and scroll, or fly with W A S D, Q/E for down/up, Shift for faster |
+| Drag · mouse wheel | Turn the camera around the model · zoom (flying: look around · set the speed) |
+| W S · A D · Q E | Forward and back · left and right · down and up |
+| NumPad 8 2 · 4 6 | Camera up and down · left and right |
+| Shift · Ctrl (held) | Faster · slower |
+| R or double-click | Back to the first view |
+| **C** (or F) | Orbiting or flying camera |
+| H (held) | Hides the buttons on the picture |
+| Esc | Closes the help, then the window |
+
+The buttons on the right of the picture switch what is drawn; each has a key:
+
+| Button | Key | Shows |
+|---|---|---|
+| **Camera** | C | orbiting or flying camera |
+| **Edges** | T | the edges of the faces over the model |
+| **Points** | P | the vertices as points |
+| **Geometry** | G | the shaded model (off: only edges, points, bounds or skeleton) |
+| **Bounds** | B | the collision model in solid grey, from a `.ybn`/`.wbn` of the same name or the one inside a GTA V `.ydr`/`.yft` |
+| **Skeleton** | K | the bones in their rest pose |
+| **Detail** | L | the next level of detail (GTA V); the label names the level the model really has |
+| **Grid** | | a floor grid through the origin (cells sized to the model) and the X, Y and Z axes in red, green and blue; the choice is kept |
+
+**Details (F2)** at the top (or **I**) shows and hides the panel beside the picture. Its tabs:
+
+| Tab | What it does |
+|---|---|
+| **Details** | Type, size, version, parts shown, meshes, vertices, triangles and how many shaders have textures |
 | **Parts** | Show or hide groups (body, wheels, ped components and their variants) or single parts |
 | **Materials** | Every shader with a readable name; hide it or give it a colour — paint the car |
 | **Animation** | Play clips from clip dictionaries: search, play, scrub, speed, loop |
-| Compass | The game's X/Y/Z axes; click a letter to look along that axis |
-| **Grid** | A floor grid through the origin (cells sized to the model) and the X, Y and Z axes in red, green and blue; the choice is kept |
+
+Under the picture, **+ Add texture** puts the textures of a `.ytd` or `.dds` on the shown model, for models whose
+textures are elsewhere; they are listed under **Added textures** and can be removed one by one.
+The top left corner shows the frame rate, polygons, vertices, parts, materials, level of detail and bones.
+
+The compass shows the game's X/Y/Z axes; click a letter to look along that axis.
 
 ### Export
 
@@ -157,9 +187,21 @@ for XML text files the button reads **Edit as text** and opens the file itself f
 
 ## Maps
 
-**Tools → Map of the game (3D)…** shows the world around the camera for GTA V, GTA IV and GTA VI: fly through it and
-the surroundings load as you go. For GTA V and GTA IV this is the detailed near field (about 250 m around the camera);
-the distant low-detail world is not drawn.
+**Tools → Map of the game (3D)…** shows the world around the camera for GTA V, Red Dead Redemption 2, GTA IV and
+GTA VI: fly through it and the surroundings load as you go, the ground first, then the nearest objects. GTA VI also
+shows its far areas from the start.
+
+The **View** panel beside the picture sets the time of day, the brightness, the sea, the field of view and how far
+objects are drawn in detail. Under **Load as well** (GTA V and RDR2) parts of the world that are not loaded at first
+can be switched on:
+
+- **Interiors**, by the update they came with: the base game, then each DLC pack.
+- **GTA V:** North Yankton, Cayo Perico and the aircraft carrier, each on its own. Switching one on flies there,
+  switching it off flies back to the main map.
+
+The models of the map keep only the textures they show, at a limited size, so even a dense city stays within a few
+gigabytes of memory. The first time a game's map is opened (and once after an update of OpenRAGE that changes it),
+OpenRAGE reads the map files and keeps what it learned in its cache; that takes a few minutes.
 
 A map placement file (`.ymap`) opens in the metadata window with **Show in 3D**: every object the file places, with its
 model and textures, interiors included.
@@ -218,6 +260,12 @@ OpenRAGE ships none.
   **Export as SWF…** turns one into a Flash file for tools such as JPEXS or Ruffle.
 - **Bink videos** (`.bik`) show size, frame rate, length and audio tracks, and with FFmpeg installed a frame from the
   middle. Double-click plays the video in your video player (VLC, mpv, …).
+
+## Pictures and programs
+
+- **Picture files** (`.png`, `.jpg`, `.bmp`, `.gif`, `.tga`, `.webp`, `.ico`), in the game folder or inside archives,
+  show their picture with format and size, and open in the large view. A loose `.dds` file is read as a texture.
+- **Windows programs** (`.exe`) show their own icon, in the preview, in the file list and in the icon views.
 
 ## Text tables
 

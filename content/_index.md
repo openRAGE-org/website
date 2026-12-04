@@ -58,7 +58,7 @@ alt = "OpenRAGE explorer showing a vehicles archive of GTA V with a 3D preview o
 [[extra.features]]
 icon = "🗂️"
 title = "Explorer"
-text = "Archives, even nested ones, open like folders."
+text = "Archives, even nested ones, open like folders; favourites, imported from OpenIV too."
 
 [[extra.features]]
 icon = "🔎"
@@ -110,6 +110,22 @@ height = 798
 alt = "A sports car painted orange in the model viewer, with its parts list"
 title = "Model viewer"
 caption = "paint, parts, materials, glTF export"
+
+[[extra.screenshots]]
+image = "favourites.png"
+width = 1512
+height = 945
+alt = "The Favourites menu with folders of saved places in a GTA V vehicles archive"
+title = "Favourites"
+caption = "in folders, imported from OpenIV"
+
+[[extra.screenshots]]
+image = "settings.png"
+width = 945
+height = 651
+alt = "The Behaviour page of the settings: windows, mods, updates, log and GTA VI names"
+title = "Settings"
+caption = "updates, log, mods folder"
 
 [[extra.screenshots]]
 image = "ped-animation.png"

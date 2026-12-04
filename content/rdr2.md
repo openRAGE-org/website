@@ -65,6 +65,7 @@ Only the Steam version of 2 April 2024 is known so far; other versions report wh
 | Peds and animals | `metapeds` outfits | put together with outfits, tints and face shapes |
 | Animations | `.ycd` | play, partly approximated |
 | Metadata | `.ymap`, `.ytyp`, `.ymt`, `.ymf`, `.meta` | view as XML |
+| Map | the whole world | fly through it in 3D, with interiors on demand ([Maps](@/viewers.md#maps)) |
 | Audio | `.awc` | play, save WAV |
 | Texts | `.yldb` | view |
 
