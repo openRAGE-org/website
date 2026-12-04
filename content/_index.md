@@ -1,7 +1,7 @@
 +++
 # Landing page. Edit the text here; the layout is in templates/index.html.
 # TOML note: plain keys must stay above the first [table] / [[list]] entry.
-# Strings are Markdown (links, `code`, **bold**). Images are file names in docs/images/.
+# Strings are Markdown (links, `code`, **bold**). Images are file names in static/images/.
 title = "OpenRAGE – the open-source OpenIV successor"
 description = "OpenRAGE is the free, open-source successor to OpenIV: mod GTA V (Legacy and Enhanced) and explore Red Dead Redemption 2 on Linux, Windows and macOS, with OpenIV's mods folder and .oiv packages, plus undo."
 
