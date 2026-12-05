@@ -147,6 +147,13 @@
     });
     var heroLabel = document.querySelector("[data-os-download] [data-os-label]");
     if (heroLabel) heroLabel.textContent = "Download for " + OS_NAMES[userOS];
+    // Under the hero button: the other systems only (each link followed by its separator).
+    var mineAlt = document.querySelector('.other-os [data-alt-os="' + userOS + '"]');
+    if (mineAlt) {
+      var sep = mineAlt.nextElementSibling;
+      if (sep && sep.classList.contains("sep")) sep.remove();
+      mineAlt.remove();
+    }
     // Linux has three formats: the hero button leads to the Linux page to pick one.
     var heroBtn = document.querySelector("[data-os-download]");
     if (heroBtn && userOS === "linux" && heroBtn.getAttribute("data-linux-href")) heroBtn.href = heroBtn.getAttribute("data-linux-href");
