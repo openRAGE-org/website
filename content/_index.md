@@ -1,7 +1,7 @@
 +++
 # Landing page. Edit the text here; the layout is in templates/index.html.
 # TOML note: plain keys must stay above the first [table] / [[list]] entry.
-# Strings are Markdown (links, `code`, **bold**). Images are file names in docs/images/.
+# Strings are Markdown (links, `code`, **bold**). Images are file names in static/images/.
 title = "OpenRAGE – the open-source OpenIV successor"
 description = "OpenRAGE is the free, open-source successor to OpenIV: mod GTA V (Legacy and Enhanced) and explore Red Dead Redemption 2 on Linux, Windows and macOS, with OpenIV's mods folder and .oiv packages, plus undo."
 
@@ -53,13 +53,17 @@ dark = "overview-dark.png"
 width = 1512
 height = 945
 alt = "OpenRAGE explorer showing a vehicles archive of GTA V with a 3D preview of a car"
+# The hero is a slider between the light and dark picture.
+light_label = "Light"
+dark_label = "Dark"
+range_label = "Compare light and dark mode"
 
 # ---------------------------------------------------------------- Highlights
 
 [[extra.features]]
 icon = "🗂️"
 title = "Explorer"
-text = "Archives, even nested ones, open like folders."
+text = "Archives, even nested ones, open like folders; favourites, imported from OpenIV too."
 
 [[extra.features]]
 icon = "🔎"
@@ -111,6 +115,22 @@ height = 798
 alt = "A sports car painted orange in the model viewer, with its parts list"
 title = "Model viewer"
 caption = "paint, parts, materials, glTF export"
+
+[[extra.screenshots]]
+image = "favourites.png"
+width = 1512
+height = 945
+alt = "The Favourites menu with folders of saved places in a GTA V vehicles archive"
+title = "Favourites"
+caption = "in folders, imported from OpenIV"
+
+[[extra.screenshots]]
+image = "settings.png"
+width = 945
+height = 651
+alt = "The Behaviour page of the settings: windows, mods, updates, log and GTA VI names"
+title = "Settings"
+caption = "updates, log, mods folder"
 
 [[extra.screenshots]]
 image = "ped-animation.png"

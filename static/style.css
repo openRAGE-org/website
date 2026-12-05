@@ -246,6 +246,8 @@ h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
   margin: 0 auto 1.75rem;
 }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.hero .other-os { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+.hero .other-os a { font-weight: 500; }
 .hero-shot {
   margin: 2.5rem auto 0;
   border-radius: var(--radius);
@@ -265,6 +267,8 @@ h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
   color: var(--text-muted);
 }
 .notice strong { color: var(--text); }
+/* Home page: the notice closes the page, above the footer. */
+.notice-end { margin-top: 3rem; margin-bottom: 3rem; }
 
 /* Sections */
 section { padding: 3.5rem 0; }
@@ -365,9 +369,9 @@ details.more[open] summary { margin-bottom: 1rem; }
 .card .btn { align-self: flex-start; margin-top: auto; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
 .card-actions .btn { margin-top: 0; }
-/* Further formats of one system (Linux: Flatpak, .tar.gz) next to its main button. */
-.os-group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0.5rem 0.5rem 0; vertical-align: top; }
-.btn.alt { padding: 0.7rem 0.9rem; font-weight: 500; }
+.linux-downloads { margin: 0.5rem 0 1rem; }
+.linux-downloads h3 { margin: 0; }
+.linux-sums { font-size: 0.95rem; }
 
 /* Docs page */
 .doc { padding: 2.5rem 0 3rem; }
@@ -571,11 +575,11 @@ a.zoom { display: block; cursor: zoom-in; color: inherit; }
 @keyframes zoom-in { from { opacity: 0; transform: scale(0.96); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
-.hero h1, .hero .lead, .hero .actions, .hero .facts, .hero-shot {
+.hero h1, .hero .lead, .hero .actions, .hero .other-os, .hero .facts, .hero-shot {
   animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .hero .lead { animation-delay: 0.08s; }
-.hero .actions { animation-delay: 0.16s; }
+.hero .actions, .hero .other-os { animation-delay: 0.16s; }
 .hero .facts { animation-delay: 0.22s; }
 .hero-shot { animation-delay: 0.3s; animation-duration: 0.8s; }
 
@@ -847,3 +851,76 @@ table.compare td.edge::after {
 .milestones p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
 .coming-soon .hero { padding-bottom: 2.5rem; }
 .teaser-note { margin: 0.75rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+
+/* Hero: light/dark compare slider; the dark picture is cut at --pos. */
+.theme-compare {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.theme-compare img { width: 100%; }
+.hero-shot.theme-compare:hover img { transform: none; }
+/* Each label sits in the layer of its picture, so the line cuts it too. */
+.tc-layer { position: absolute; inset: 0; pointer-events: none; }
+.tc-layer-dark { clip-path: inset(0 0 0 var(--pos)); }
+.tc-layer-light { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.theme-compare .tc-dark { position: absolute; inset: 0; height: 100%; }
+.tc-label {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.tc-label-light { left: 0.75rem; background: #ffffff; color: #1a1d23; }
+.tc-label-dark { right: 0.75rem; background: #1d1d1f; color: #ececec; }
+.tc-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.tc-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.tc-knob svg { width: 1.3rem; height: 1.3rem; }
+/* The range covers the whole picture: drag anywhere, arrow keys when focused. */
+.tc-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.tc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2px; height: 100vh; }
+.tc-range::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
+.tc-range:focus-visible + .tc-handle .tc-knob { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .tc-knob { width: 2rem; height: 2rem; }
+  .tc-label { top: 0.5rem; font-size: 0.75rem; }
+}

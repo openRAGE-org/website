@@ -28,53 +28,7 @@ Three formats for x86-64; all hold the GUI, the command line and the example plu
 | **Flatpak** | a menu entry, `.oiv` and `.orp` files open with a double-click | application menu |
 | **Archive** (`.tar.gz`) | glibc 2.35 or newer, a folder you manage yourself | `./openrage-gui` |
 
-#### AppImage
-
-Make the file executable and start it; it opens the GUI. `--cli` in front of the arguments runs the command line
-instead:
-
-```
-chmod +x openrage-*-x86_64.AppImage
-./openrage-*-x86_64.AppImage
-./openrage-*-x86_64.AppImage --cli ls x64a.rpf
-```
-
-If it does not start because FUSE is missing, start it with `--appimage-extract-and-run`.
-
-#### Flatpak
-
-Installing the bundle also fetches the runtime it needs (`org.freedesktop.Platform`) from Flathub. Afterwards
-OpenRAGE is in the application menu, and OpenRAGE plugins (`.orp`) and OpenIV packages (`.oiv`) open in it with a
-double-click.
-
-```
-flatpak install --user openrage-*-x86_64.flatpak
-flatpak run io.github.Two_Play.OpenRAGE
-flatpak run --command=openrage io.github.Two_Play.OpenRAGE ls x64a.rpf
-```
-
-The Flatpak may read the whole file system, so it finds games in other Steam libraries, Flatpak Steam, Heroic or
-Lutris and can write next to them. It keeps its settings and keys apart from the other formats, in
-`~/.var/app/io.github.Two_Play.OpenRAGE`; set up the game once more after switching formats.
-
-#### Archive
-
-Unpack it and start the GUI, or `openrage` for the command line. `openrage.desktop` and `openrage.png` in the
-archive add a menu entry if you like.
-
-```
-tar -xzf openrage-*-linux-x86_64.tar.gz
-cd openrage-*-linux-x86_64
-./openrage-gui
-```
-
-#### Check the download
-
-Put `SHA256SUMS.txt` next to the file you downloaded:
-
-```
-sha256sum --check --ignore-missing SHA256SUMS.txt
-```
+Downloads and the first start of each format: **[OpenRAGE for Linux](@/linux.md)**.
 
 </div>
 <div class="os-panel" data-os="windows">
@@ -82,7 +36,8 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ### Windows
 
 Unzip the archive (right-click → *Extract All…*) and start `openrage-gui.exe`; `openrage.exe` is the command line.
-The program is not signed yet, so Windows SmartScreen may ask first: *More info* → *Run anyway*.
+The program is not signed yet, so Windows SmartScreen may ask first: *More info* → *Run anyway*. Nothing else needs
+to be installed: the programs carry the Visual C++ runtime inside.
 
 To check the download, compare its hash in PowerShell with the line in `SHA256SUMS.txt`:
 
@@ -120,6 +75,25 @@ shasum -a 256 openrage-*-macos-arm64.tar.gz
 
 </div>
 </div>
+
+## Updating
+
+OpenRAGE looks for a new version when it starts (at most once a day) and shows a notice above the file list when there
+is one:
+
+- **Update now** downloads the release file that fits your download, checks it against the release's
+  `SHA256SUMS.txt` and puts it in place: the AppImage, or the files of the unpacked `.tar.gz` or `.zip` folder. Files you
+  added yourself, such as plugins, stay. **Restart now** starts the new version.
+- **What's new…** opens the release notes; **Not now** skips that version.
+- The **Flatpak** and versions you built yourself only get the notice and a link: update them the way you installed
+  them.
+
+**Help → Check for updates…** asks at any time. **Settings → Behaviour → Updates** turns the check at start off or
+offers pre-releases (betas and release candidates) too. On the command line: `openrage update` (`--check` only tells,
+`--pre` includes pre-releases).
+
+> [!NOTE]
+> The updater arrived after version 0.7.0. From 0.7.0 or older, download the new version by hand once.
 
 ## Set up your game
 
@@ -171,6 +145,8 @@ Nothing to migrate: OpenRAGE works with what you already have.
   uninstall a package later from **History**.
 - **Same output:** DDS textures, WAV audio and `.oxt` game text match OpenIV's exports.
 - **Same safety:** OpenRAGE starts read-only; **Read-only → Editing** unlocks changes, like OpenIV's edit mode.
+- **Your favourites come along:** Favourites → *Import from OpenIV…* reads OpenIV's `Favorites.xml`
+  ([more](@/guide.md#favourites)).
 - **New:** undo for every change, search across the whole game, Linux, GTA V Enhanced and RDR2.
 - **Model import is a preview:** OBJ models replace GTA V Enhanced props and vehicle bodies
   ([how](@/modding.md#models-preview)). For other kinds of models keep OpenIV; both tools share the same `mods` folder.
