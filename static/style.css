@@ -246,6 +246,8 @@ h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
   margin: 0 auto 1.75rem;
 }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.hero .other-os { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+.hero .other-os a { font-weight: 500; }
 .hero-shot {
   margin: 2.5rem auto 0;
   border-radius: var(--radius);
@@ -573,11 +575,11 @@ a.zoom { display: block; cursor: zoom-in; color: inherit; }
 @keyframes zoom-in { from { opacity: 0; transform: scale(0.96); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
-.hero h1, .hero .lead, .hero .actions, .hero .facts, .hero-shot {
+.hero h1, .hero .lead, .hero .actions, .hero .other-os, .hero .facts, .hero-shot {
   animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .hero .lead { animation-delay: 0.08s; }
-.hero .actions { animation-delay: 0.16s; }
+.hero .actions, .hero .other-os { animation-delay: 0.16s; }
 .hero .facts { animation-delay: 0.22s; }
 .hero-shot { animation-delay: 0.3s; animation-duration: 0.8s; }
 
