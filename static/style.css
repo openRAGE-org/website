@@ -812,26 +812,19 @@ table.compare td.edge::after {
   .vice.teaser h2, .vice .hero h1 strong { background: none; color: CanvasText; }
 }
 
-/* Light/dark compare slider (home page): the dark picture is cut at --pos. */
-.themes-title { margin: 0 0 0.5rem; }
+/* Hero: light/dark compare slider; the dark picture is cut at --pos. */
 .theme-compare {
   position: relative;
-  margin: 0 auto 3rem;
-  max-width: 1000px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
   user-select: none;
   -webkit-user-select: none;
 }
 .theme-compare img { width: 100%; }
-.theme-compare .tc-dark {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  clip-path: inset(0 0 0 var(--pos));
-}
+.hero-shot.theme-compare:hover img { transform: none; }
+/* Each label sits in the layer of its picture, so the line cuts it too. */
+.tc-layer { position: absolute; inset: 0; pointer-events: none; }
+.tc-layer-dark { clip-path: inset(0 0 0 var(--pos)); }
+.tc-layer-light { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.theme-compare .tc-dark { position: absolute; inset: 0; height: 100%; }
 .tc-label {
   position: absolute;
   top: 0.75rem;
