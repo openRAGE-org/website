@@ -38,10 +38,6 @@
     </div>
   </div>
 
-  <div class="wrap">
-    <div class="notice">{{ x.notice | markdown | safe }}</div>
-  </div>
-
   {%- if x?.gta6 %}
 
   <section id="gta-vi" class="teaser vice" aria-labelledby="gta-vi-title">
@@ -217,5 +213,9 @@
     </div>
   </section>
   {%- endif %}
+
+  <div class="wrap notice-end">
+    <div class="notice">{{ x.notice | markdown | safe }}</div>
+  </div>
 </main>
 {% endblock main %}
