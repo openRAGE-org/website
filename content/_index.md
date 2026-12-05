@@ -52,6 +52,10 @@ dark = "overview-dark.png"
 width = 1512
 height = 945
 alt = "OpenRAGE explorer showing a vehicles archive of GTA V with a 3D preview of a car"
+# The hero is a slider between the light and dark picture.
+light_label = "Light"
+dark_label = "Dark"
+range_label = "Compare light and dark mode"
 
 # ---------------------------------------------------------------- Highlights
 

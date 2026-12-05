@@ -139,14 +139,17 @@
       var badge = el.querySelector(".os-badge");
       if (badge) badge.hidden = false;
     });
-    // Only each system's main button; the other Linux formats (`.alt`) stay secondary.
-    document.querySelectorAll(".os-buttons [data-os] .btn:not(.alt), .os-buttons a[data-os], .downloads [data-os] .btn:not(.alt)").forEach(function (a) {
+    // The visitor's system gets the primary button, the others the secondary one.
+    document.querySelectorAll(".os-buttons a[data-os], .downloads [data-os] .btn").forEach(function (a) {
       var mine = a.closest("[data-os]").getAttribute("data-os") === userOS;
       a.classList.toggle("btn-primary", mine);
       a.classList.toggle("btn-secondary", !mine);
     });
     var heroLabel = document.querySelector("[data-os-download] [data-os-label]");
     if (heroLabel) heroLabel.textContent = "Download for " + OS_NAMES[userOS];
+    // Linux has three formats: the hero button leads to the Linux page to pick one.
+    var heroBtn = document.querySelector("[data-os-download]");
+    if (heroBtn && userOS === "linux" && heroBtn.getAttribute("data-linux-href")) heroBtn.href = heroBtn.getAttribute("data-linux-href");
   }
 
   // Linux / Windows tabs. Without JS both parts stay visible with their headings.
@@ -227,6 +230,19 @@
     if (wide.addEventListener) wide.addEventListener("change", syncNav);
   }
 
+  // Light/dark compare slider: the range moves the cut between the two pictures.
+  document.querySelectorAll(".theme-compare").forEach(function (box) {
+    var range = box.querySelector(".tc-range");
+    if (!range) return;
+    var update = function () {
+      var v = Number(range.value);
+      box.style.setProperty("--pos", v + "%");
+      range.setAttribute("aria-valuetext", v + "% light, " + (100 - v) + "% dark");
+    };
+    range.addEventListener("input", update);
+    update();
+  });
+
   // Fade sections in as they scroll into view (skipped for reduced motion).
   var reveals = document.querySelectorAll(".reveal");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -291,8 +307,8 @@
         }
       });
       var hero = document.querySelector("[data-os-download]");
-      // Linux: the AppImage, the format that runs on most distributions without setup.
-      var main = { linux: byKind.appimage || byKind.linux, windows: byKind.windows, macos: byKind.macos };
+      // Linux keeps its link to the Linux page (three formats to choose from).
+      var main = { windows: byKind.windows, macos: byKind.macos };
       if (hero && userOS && main[userOS]) hero.href = main[userOS].browser_download_url;
       document.querySelectorAll("[data-release-info]").forEach(function (el) {
         el.hidden = false;

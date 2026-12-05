@@ -28,53 +28,7 @@ Three formats for x86-64; all hold the GUI, the command line and the example plu
 | **Flatpak** | a menu entry, `.oiv` and `.orp` files open with a double-click | application menu |
 | **Archive** (`.tar.gz`) | glibc 2.35 or newer, a folder you manage yourself | `./openrage-gui` |
 
-#### AppImage
-
-Make the file executable and start it; it opens the GUI. `--cli` in front of the arguments runs the command line
-instead:
-
-```
-chmod +x openrage-*-x86_64.AppImage
-./openrage-*-x86_64.AppImage
-./openrage-*-x86_64.AppImage --cli ls x64a.rpf
-```
-
-If it does not start because FUSE is missing, start it with `--appimage-extract-and-run`.
-
-#### Flatpak
-
-Installing the bundle also fetches the runtime it needs (`org.freedesktop.Platform`) from Flathub. Afterwards
-OpenRAGE is in the application menu, and OpenRAGE plugins (`.orp`) and OpenIV packages (`.oiv`) open in it with a
-double-click.
-
-```
-flatpak install --user openrage-*-x86_64.flatpak
-flatpak run io.github.Two_Play.OpenRAGE
-flatpak run --command=openrage io.github.Two_Play.OpenRAGE ls x64a.rpf
-```
-
-The Flatpak may read the whole file system, so it finds games in other Steam libraries, Flatpak Steam, Heroic or
-Lutris and can write next to them. It keeps its settings and keys apart from the other formats, in
-`~/.var/app/io.github.Two_Play.OpenRAGE`; set up the game once more after switching formats.
-
-#### Archive
-
-Unpack it and start the GUI, or `openrage` for the command line. `openrage.desktop` and `openrage.png` in the
-archive add a menu entry if you like.
-
-```
-tar -xzf openrage-*-linux-x86_64.tar.gz
-cd openrage-*-linux-x86_64
-./openrage-gui
-```
-
-#### Check the download
-
-Put `SHA256SUMS.txt` next to the file you downloaded:
-
-```
-sha256sum --check --ignore-missing SHA256SUMS.txt
-```
+Downloads and the first start of each format: **[OpenRAGE for Linux](@/linux.md)**.
 
 </div>
 <div class="os-panel" data-os="windows">
