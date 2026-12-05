@@ -46,6 +46,9 @@
         </div>
         <a class="btn btn-secondary" href="{{ get_url(path='@/gta-vi.md') }}">{{ x.gta6.link_text }}</a>
       </div>
+      {%- if x.gta6.scripthook %}
+      <p class="teaser-note">{{ x.gta6.scripthook | markdown(inline=true) | safe }}</p>
+      {%- endif %}
     </div>
   </section>
   {%- endif %}
