@@ -367,9 +367,9 @@ details.more[open] summary { margin-bottom: 1rem; }
 .card .btn { align-self: flex-start; margin-top: auto; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
 .card-actions .btn { margin-top: 0; }
-/* Further formats of one system (Linux: Flatpak, .tar.gz) next to its main button. */
-.os-group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0.5rem 0.5rem 0; vertical-align: top; }
-.btn.alt { padding: 0.7rem 0.9rem; font-weight: 500; }
+.linux-downloads { margin: 0.5rem 0 1rem; }
+.linux-downloads h3 { margin: 0; }
+.linux-sums { font-size: 0.95rem; }
 
 /* Docs page */
 .doc { padding: 2.5rem 0 3rem; }
