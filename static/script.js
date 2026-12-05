@@ -227,6 +227,19 @@
     if (wide.addEventListener) wide.addEventListener("change", syncNav);
   }
 
+  // Light/dark compare slider: the range moves the cut between the two pictures.
+  document.querySelectorAll(".theme-compare").forEach(function (box) {
+    var range = box.querySelector(".tc-range");
+    if (!range) return;
+    var update = function () {
+      var v = Number(range.value);
+      box.style.setProperty("--pos", v + "%");
+      range.setAttribute("aria-valuetext", v + "% light, " + (100 - v) + "% dark");
+    };
+    range.addEventListener("input", update);
+    update();
+  });
+
   // Fade sections in as they scroll into view (skipped for reduced motion).
   var reveals = document.querySelectorAll(".reveal");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

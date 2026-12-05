@@ -46,6 +46,13 @@ title = "GTA VI"
 text = "OpenRAGE opens GTA VI's archives: the map in 3D, models, textures, animations, sounds and videos. A read-only preview, with your own copy of the game."
 link_text = "What works in GTA VI"
 
+[extra.themes]
+title = "Light or dark"
+text = "OpenRAGE follows the system's light or dark mode, or the one you pick in **Settings → Appearance**. Drag the line to compare."
+light_label = "Light"
+dark_label = "Dark"
+range_label = "Compare light and dark mode"
+
 [extra.hero]
 light = "overview-light.png"
 dark = "overview-dark.png"

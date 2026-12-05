@@ -811,3 +811,83 @@ table.compare td.edge::after {
 @media (forced-colors: active) {
   .vice.teaser h2, .vice .hero h1 strong { background: none; color: CanvasText; }
 }
+
+/* Light/dark compare slider (home page): the dark picture is cut at --pos. */
+.themes-title { margin: 0 0 0.5rem; }
+.theme-compare {
+  position: relative;
+  margin: 0 auto 3rem;
+  max-width: 1000px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.theme-compare img { width: 100%; }
+.theme-compare .tc-dark {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.tc-label {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.tc-label-light { left: 0.75rem; background: #ffffff; color: #1a1d23; }
+.tc-label-dark { right: 0.75rem; background: #1d1d1f; color: #ececec; }
+.tc-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.tc-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.tc-knob svg { width: 1.3rem; height: 1.3rem; }
+/* The range covers the whole picture: drag anywhere, arrow keys when focused. */
+.tc-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.tc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2px; height: 100vh; }
+.tc-range::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
+.tc-range:focus-visible + .tc-handle .tc-knob { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .tc-knob { width: 2rem; height: 2rem; }
+  .tc-label { top: 0.5rem; font-size: 0.75rem; }
+}
