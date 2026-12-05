@@ -816,6 +816,42 @@ table.compare td.edge::after {
   .vice.teaser h2, .vice .hero h1 strong { background: none; color: CanvasText; }
 }
 
+/* Coming-soon pages (templates/coming-soon.html): three steps in a row */
+.milestones {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  counter-reset: step;
+}
+.milestones li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.milestones li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background: var(--vice, var(--accent));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.milestones h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.milestones p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+.coming-soon .hero { padding-bottom: 2.5rem; }
+.teaser-note { margin: 0.75rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+
 /* Hero: light/dark compare slider; the dark picture is cut at --pos. */
 .theme-compare {
   position: relative;

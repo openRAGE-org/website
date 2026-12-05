@@ -45,6 +45,7 @@ intro = "OpenRAGE is made by its community. Ask questions, share what you made, 
 title = "GTA VI"
 text = "OpenRAGE opens GTA VI's archives: the map in 3D, models, textures, animations, sounds and videos. A read-only preview, with your own copy of the game."
 link_text = "What works in GTA VI"
+scripthook = "Coming soon: [OpenScriptHookVI](@/openscripthookvi.md), an open-source script hook for GTA VI, as soon as the PC version is out."
 
 [extra.hero]
 light = "overview-light.png"
