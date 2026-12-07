@@ -316,7 +316,7 @@ Never put Rockstar's files or keys into a plugin. Read what you need from the us
 
 ## Example: GTA VI scripts as C-like code
 
-[`plugins/gta6-decompiler`](https://github.com/Two-Play/openrage/tree/develop/plugins/gta6-decompiler) shows GTA VI
+[`gta6-decompiler`](https://github.com/openRAGE-org/openrage-plugins/tree/main/gta6-decompiler) in [openrage-plugins](https://github.com/openRAGE-org/openrage-plugins) shows GTA VI
 scripts (`.#script`) as C-like code and exports whole archives, one `.c` file per script. Native names and types come
 from [natives-db.openrage.dev](https://natives-db.openrage.dev). It reads the scripts a script calls into from the same
 folder (`read-game`), so calls between scripts get their arguments. Its README says how it works and how to rebuild
