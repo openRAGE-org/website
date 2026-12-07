@@ -154,6 +154,7 @@ name = "XYZ table"
 category = "data"              # file, texture, model, map, text, lang, audio, anim, script, package, data
 
 # File types it previews. "*" makes it a fallback for files nothing else shows.
+# Extensions are given without the dot; GTA VI's may start with '#' ("#script").
 [[preview]]
 extensions = ["xyz"]
 
@@ -280,7 +281,7 @@ OpenRAGE offers:
   scripts) are refused, and one run may change at most 1 GB.
 
 Each call starts a fresh instance: plugins keep no state between calls. Limits per call: 1 GiB of memory and 60
-seconds. A plugin that crashes, loops or runs out of memory ends that call with an error; OpenRAGE goes on.
+seconds; what a call hands back (an export's files) may be as large as that memory. A plugin that crashes, loops or runs out of memory ends that call with an error; OpenRAGE goes on.
 
 ## Other languages
 
@@ -304,11 +305,22 @@ Never put Rockstar's files or keys into a plugin. Read what you need from the us
 - **Previews** (`[[preview]]`) are used for files OpenRAGE has no viewer for. A plugin naming the extension wins over
   one registered for `*`; `*` plugins are only asked about binary files. Files larger than 256 MB are not handed to
   plugins for a preview. Trees and tables are shown as indented text and aligned columns for now.
+- **Double-click** on a file a plugin previews by its extension (not with `*`) opens the plugin's text in a window of
+  its own, read-only. Where OpenRAGE has its own list of the file (GTA VI scripts and other GTA VI files), the window
+  switches between the plugin's view and OpenRAGE's.
 - **Actions** (`[[actions]]`) appear in the context menu of matching files; `batch` actions also on folders and
   archives, where they run once per matching file inside (progress in the status bar, **Cancel** stops and keeps
   nothing). One output file is saved with a save dialog, several into a folder the user picks; batch outputs keep
   the folder structure. `pick` actions first ask for the files.
 - **Modify** actions only run while editing is unlocked (the **Read-only** button), like every change in OpenRAGE.
+
+## Example: GTA VI scripts as C-like code
+
+[`plugins/gta6-decompiler`](https://github.com/Two-Play/openrage/tree/develop/plugins/gta6-decompiler) shows GTA VI
+scripts (`.#script`) as C-like code and exports whole archives, one `.c` file per script. Native names and types come
+from [natives-db.openrage.dev](https://natives-db.openrage.dev). It reads the scripts a script calls into from the same
+folder (`read-game`), so calls between scripts get their arguments. Its README says how it works and how to rebuild
+its tables from your own copy of the game.
 
 ## Models and coordinates
 

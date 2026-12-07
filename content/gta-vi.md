@@ -13,7 +13,7 @@ features_intro = "Everything is read from your own copy of the game. Nothing in 
 screenshots_title = "Screenshots"
 screenshots_intro = "OpenRAGE showing files of GTA VI. Click a picture to enlarge it, arrow keys browse."
 status_title = "At a glance"
-status_intro = "What OpenRAGE reads today. Scripts (`.#script`) show only their header (sizes, counts, imported scripts); texture volumes are not read yet."
+status_intro = "What OpenRAGE reads today. Scripts (`.#script`) show their header and code listing, and as C-like code with the [GTA VI script decompiler plugin](/plugins/#example-gta-vi-scripts-as-c-like-code); texture volumes are not read yet."
 
 # Pictures are files in static/.
 [extra.hero]
