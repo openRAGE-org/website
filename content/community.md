@@ -1,6 +1,6 @@
 +++
 title = "Community and contributing"
-description = "Talk to the OpenRAGE community on Matrix, report bugs, and contribute code, documentation and tests."
+description = "Talk to the OpenRAGE community on Fluxer, report bugs, and contribute code, documentation and tests."
 
 [extra]
 docs = true
@@ -8,14 +8,13 @@ lead = "Questions, ideas, bug reports and pull requests are all welcome."
 toc = true
 +++
 
-## Chat on Matrix
+## Chat on Fluxer
 
-The OpenRAGE community meets on [Matrix](https://matrix.org), an open, decentralised chat network:
-**[#openRAGE:nope.chat](https://matrix.to/#/#openRAGE:nope.chat)**.
+The OpenRAGE community meets on Fluxer:
+**[fluxer.gg/qL80rPF3](https://fluxer.gg/qL80rPF3)**.
 
 Ask for help with the setup, discuss ideas, show what you made, or talk about file formats and development.
-New to Matrix? Open the link and pick a client, for example [Element](https://element.io/download) (web, desktop and
-phone). Creating an account is free, and you can use any Matrix server.
+New to Fluxer? Open the link and create a free account.
 
 > [!NOTE]
 > Please never share game files, executables or encryption keys in the chat. OpenRAGE takes them from your own copy
@@ -34,7 +33,7 @@ Code, documentation, notes on file formats and testing on your own game all help
 described on the [development page](@/development.md); the rules for pull requests are in
 [CONTRIBUTING.md](https://github.com/Two-Play/openrage/blob/develop/CONTRIBUTING.md). In short:
 
-- Pull requests go into `develop`. Keep them focused, and discuss large changes on Matrix or in an issue first.
+- Pull requests go into `develop`. Keep them focused, and discuss large changes on Fluxer or in an issue first.
 - Run `cargo fmt --all --check` and `cargo test` before opening a pull request.
 - No game files, keys, extracted assets or leaked material, and no code decompiled from a game or a closed-source tool.
 

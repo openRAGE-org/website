@@ -23,7 +23,7 @@ external_level = "warn"
 [extra]
 repo = "https://github.com/Two-Play/openrage"
 releases = "https://github.com/Two-Play/openrage/releases"
-matrix = "https://matrix.to/#/#openRAGE:nope.chat"
+community = "https://fluxer.gg/qL80rPF3"
 
 # Documentation sidebar: groups of pages, in order.
 [[extra.docs]]

@@ -20,8 +20,8 @@ The same information is in the app (**Help → About OpenRAGE**), on the command
 
 ## Icons on this website
 
-The icons for bugs, code and pull requests come from [Lucide](https://lucide.dev) (ISC license, copyright Lucide
-Contributors, portions copyright Cole Bemis as part of Feather). The Linux, Apple and Matrix logos come from
+The icons for chat, bugs, code and pull requests come from [Lucide](https://lucide.dev) (ISC license, copyright Lucide
+Contributors, portions copyright Cole Bemis as part of Feather). The Linux and Apple logos come from
 [Simple Icons](https://simpleicons.org) (CC0 1.0); they remain trademarks of their owners and only show which systems
 and services OpenRAGE works with.
 

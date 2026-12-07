@@ -46,7 +46,7 @@ text = "Names and parameters of natives are worked out together; anyone can add 
 The PC version is not out, but the groundwork can start today:
 
 - **Name natives.** The [native database](https://natives-db.openrage.dev) lists every function the GTA VI scripts call. Most have no name yet. If you work one out, propose it on [GitHub](https://github.com/openRAGE-org/gta6-natives).
-- **Talk to us.** Ideas, wishes and questions are welcome in the [Matrix chat](https://matrix.to/#/#openRAGE:nope.chat).
+- **Talk to us.** Ideas, wishes and questions are welcome in the [Fluxer chat](https://fluxer.gg/qL80rPF3).
 
 > [!NOTE]
 > OpenScriptHookVI is an independent project. It is not affiliated with Rockstar Games, Take-Two Interactive or the authors of other script hooks. It will be for single-player mods only.
