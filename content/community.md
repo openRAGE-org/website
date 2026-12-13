@@ -11,7 +11,7 @@ toc = true
 ## Chat on Fluxer
 
 The OpenRAGE community meets on Fluxer:
-**[fluxer.gg/qL80rPF3](https://fluxer.gg/qL80rPF3)**.
+**[fluxer.gg/rqEWlEQm](https://fluxer.gg/rqEWlEQm)**.
 
 Ask for help with the setup, discuss ideas, show what you made, or talk about file formats and development.
 New to Fluxer? Open the link and create a free account.

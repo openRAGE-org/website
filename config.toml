@@ -23,7 +23,7 @@ external_level = "warn"
 [extra]
 repo = "https://github.com/Two-Play/openrage"
 releases = "https://github.com/Two-Play/openrage/releases"
-community = "https://fluxer.gg/qL80rPF3"
+community = "https://fluxer.gg/rqEWlEQm"
 
 # Documentation sidebar: groups of pages, in order.
 [[extra.docs]]
