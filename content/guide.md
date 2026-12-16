@@ -1,10 +1,10 @@
 +++
 title = "Explorer and search"
-description = "The OpenRAGE explorer: folder tree, file list and its groups, favourites, preview, viewer windows, menus and keyboard shortcuts, the search across the whole game, settings, updates, the log and plugins."
+description = "The OpenRAGE explorer: the areas on the left, folder tree and file list, the asset explorer for vehicles, weapons, peds and props, ModHub, favourites, exporting, keyboard shortcuts, the search across the whole game, guided tours, settings, updates, the log and plugins."
 
 [extra]
 docs = true
-lead = "Find your way around the game: browse archives like folders and search everything at once."
+lead = "Find your way around the game: browse archives like folders, look at every vehicle with its picture, and search everything at once."
 toc = true
 +++
 
@@ -17,15 +17,40 @@ With several games set up, OpenRAGE first shows a small window that asks which o
 *Always open this game*); the explorer opens with the game chosen there.
 **File → Switch game…** changes the game later.
 
+### Guided tours
+
+The first time you open a part of OpenRAGE, a short tour points at its most important controls: the File Explorer, the
+asset lists, the 3D viewer, the map and the text editor. *Next* goes on, *Skip this tour* (or Esc) closes it, and *Show no
+more tours* turns all of them off.
+
+**Help → Tour of this view** shows the tour again. **Settings → Behaviour → Tours** lists every tour, including one of
+the settings themselves, to start one or have them all shown again.
+
 ## The window
+
+{{ <shot image="overview-dark.png" alt="The File Explorer with the areas on the left, the folder tree, a vehicles archive and the preview of a car" /> }}
+
+### Areas
+
+The bar on the left switches between the parts of OpenRAGE. *Collapse* at its top folds it to its icons.
+
+| Area | What it is for |
+|---|---|
+| **File Explorer** | the game's files and archives (the rest of this section) |
+| **ModHub** | install, create and manage mods ([more](#modhub)) |
+| **Vehicles**, **Weapons**, **Peds**, **Props** | the [asset explorer](#asset-explorer), for GTA V |
+| **World map** | the game's world in 3D, in its own window ([Maps](@/viewers.md#maps)) |
+| **History**, **Favourites**, **Plugins** | open their own windows |
 
 ### Toolbar and action bar
 
 - The **top bar** holds Back, Forward and Up, the address bar, the search and the edit mode switch
-  (*Read-only* / *Editing*).
+  (*Read-only* / *Editing*, or *Editing game files* when you chose to
+  [write into the game files](@/modding.md#writing-into-the-game-files)).
 - The **action bar** below it has icons for the file list: new folder, import, replace, rename, delete, extract,
-  open in viewer, undo, and fold or show all groups. Actions that do not apply to the selection are greyed out. On its
-  right: **Mods**, **Changes**, **History**, **Install .oiv…**, the theme switch and the settings.
+  open in viewer and undo. Actions that do not apply to the selection are greyed out; while editing is locked, the edit
+  buttons ask to unlock it first. On the right: **Preview mods**, **Compare mods**, **History**, **Install .oiv…**, the
+  theme switch and the settings.
 
 ### Folder tree and file list
 
@@ -35,10 +60,11 @@ With several games set up, OpenRAGE first shows a small window that asks which o
   Windows programs (`.exe`) show their own icon. View → File icons switches between *Colourful* icons and *Line
   drawings*.
 - Files that contain other files (texture dictionaries, audio containers) carry a badge on their icon.
+- A file that takes a moment to open shows a spinner in place of its icon.
 - **Groups:** the list is grouped by file type: folders first, archives second, then the other types. A click on a
   heading such as *Archive (24)* folds that group away or shows it again, in the list and in the icon views.
   View → Group by (or Settings → Appearance) switches to *Category* or *Nothing*; View → *Fold all groups* and *Show
-  all groups* do it at once. Search results and the history keep their own order.
+  all groups* (also buttons above the list) do it at once. Search results and the history keep their own order.
 - The **address bar** has clickable breadcrumbs. The `›` after a place opens a menu of the folders and archives in
   it, to go there directly. Click the free space (or press Ctrl+L) to type a path.
 - The **status bar** says how many items are shown and, with a selection, how many are selected and their total size.
@@ -47,12 +73,10 @@ With several games set up, OpenRAGE first shows a small window that asks which o
 - **Filter:** the funnel button above the list (Ctrl+Shift+F) opens a field that narrows the list to names containing
   the text; Esc or the × in the field clears and closes it.
 - **Selecting several files:** Ctrl+click adds or removes a row, Shift+click takes everything up to it, Ctrl+A takes
-  all. A plain click goes back to one row. *Extract…* and *Extract as* work on the whole selection.
+  all. A plain click goes back to one row. *Extract…*, *Export to* and *Delete* work on the whole selection.
 - **Legend:** Help → Legend… opens a window with four tabs, *File types*, *Folders*, *Marks* and *Info column*: every
   icon, mark and word of the Info column with what it means. The file types stand under the icon they are shown with.
   The filter field narrows every tab. The coloured stripe, the type and the Info of a row say the same in a tooltip.
-- **Text size:** View → Text size (or Settings → Appearance) makes text, list rows and icons smaller or larger, in
-  every window.
 
 ### Preview and info panel
 
@@ -62,21 +86,62 @@ With several games set up, OpenRAGE first shows a small window that asks which o
 - The info panel lists the file's details: type, size, version, format, mip levels, meshes, triangles …
 - A texture dictionary previews up to 16 of its textures at once; a drawable dictionary shows all its objects side by side.
 
-### Viewer windows
+### Opening files
 
-- **Double-click** opens folders, archives and texture dictionaries.
-- Models and textures open in their own **viewer window** (also Ctrl+Enter). Several can be open at once, for example
-  to compare models.
+- **Double-click** opens folders and archives, and everything else in a window of its own. Several can be open at once,
+  for example to compare models.
+- **Texture dictionaries** open in the [texture window](@/viewers.md#textures), **audio containers** in the
+  [audio player](@/viewers.md#audio). Right-click → *Show the contents in the file list* lists what they hold like a
+  folder instead; that is where you replace, add and remove textures. Settings → Behaviour → Windows makes the list the
+  rule.
+- Models open in the [3D viewer](@/viewers.md#the-viewer-window) (also Ctrl+Enter).
 - XML files open in the **XML window**, whether they are text (`.xml`, `.meta`, XML in a `.dat`, …) or binary
   metadata (`.ymt`, `.ymap`, …): a tree of the structures, named by their name field (e.g. `CHandlingData #2 ·
   ADDER`), the values of the selected one, and the XML with syntax colours. *Edit as text* opens a text file in the
   editor.
-- Other text files (`.dat`, `.ini`, `.ide`, …) open in the **text editor**; right-click → *Edit* opens XML there
-  directly. Right-click → *Open with system app* opens a read-only copy in your default program.
+- Other text files (`.dat`, `.ini`, `.ide`, …) open in the **text editor**; right-click → *Open in text editor* opens XML
+  there directly. Right-click → *Open with system app* opens a read-only copy in your default program.
 
 What each format looks like is described in [Viewing files](@/viewers.md).
 
-### Favourites
+## Asset explorer
+
+**Vehicles**, **Weapons**, **Peds** and **Props** on the left list what GTA V (Legacy and Enhanced) knows of each, by
+name instead of by file: one card per asset, with a picture. For other games these areas are not shown.
+
+{{ <shot image="assets-vehicles.png" alt="The Vehicles area: cards with pictures of vehicles, with classes to filter by and a search field" /> }}
+
+- **Find:** type a name or a hash into the search, pick a class from the chips (a long row scrolls with the mouse
+  wheel), or show only the base game or one DLC pack.
+- **Details:** a click on a card shows its numbers, its hashes (click to copy), where its model lies and where it is
+  defined: handling for vehicles, components for weapons.
+- **Open in 3D view**, or a double-click on the card, opens the model with its textures and colours.
+  The button beside a file's path shows it in the File Explorer.
+- **Modded assets** carry a *Mod* mark. *Render again* makes a picture with the mod; *Back to original* and *Picture with
+  mod* switch between the two.
+
+### Preview pictures
+
+The pictures of vehicles, weapons and peds do not come with the program. The first time you open one of these areas,
+OpenRAGE asks whether it may download them (about 16 MB, from
+[openrage-thumbnails](https://github.com/openRAGE-org/openrage-thumbnails) on GitHub). After **Download pictures** it also
+looks for a newer pack once per start; after **No, thanks** it asks GitHub nothing.
+
+Without a picture, a card shows a symbol. **Make missing pictures** at the top renders the missing ones of the cards shown
+from your own game, in the background. Props always start without pictures: there are about 14,600.
+
+## ModHub
+
+ModHub gathers everything about mods on one page: **OIV packages** to install, **Create a package** to share your own
+changes, **DLC packs**, **ASI mods**, and **Your changes** with *Compare mods* and *History*. *Preview with mods* at the top
+shows the game with the files of the `mods` folder in place.
+
+{{ <shot image="modhub.png" alt="The ModHub page with cards for OIV packages, creating a package, DLC packs, ASI mods and your changes" /> }}
+
+The same commands are in the **Mods** menu. How each of them works: [Modding](@/modding.md). A mod store is planned and not
+there yet.
+
+## Favourites
 
 The **Favourites** menu keeps places of the open game: folders, archives, folders inside archives and single files.
 
@@ -84,70 +149,97 @@ The **Favourites** menu keeps places of the open game: folders, archives, folder
   the context menu of the file list and the folder tree saves a row: into *Favourites* itself, one of the three
   folders used last, or **Choose folder…**, where you pick a folder or type a new one. Folders nest: `Cars / Sports`
   makes *Sports* inside *Cars*.
-- A click on a favourite opens it. A saved file opens its folder with the file selected.
-- **Favourites → Manage…** shows the favourites as a tree. Double-click opens one; pick a favourite or a folder to
-  rename it, move it to another folder, move it up or down, or remove it. Removing a folder asks whether its favourites
-  go with it or move up.
+- A click on a favourite opens it. A saved file opens its folder with the file selected. If the place is gone, OpenRAGE
+  says so and offers to remove the favourite.
+- **Favourites → Manage…** (or **Favourites** on the left) shows the favourites as a tree. Double-click opens one; pick a
+  favourite or a folder to rename it, move it to another folder, move it up or down, or remove it. Removing a folder asks
+  whether its favourites go with it or move up.
 - **Favourites → Import from OpenIV…** reads OpenIV's `Favorites.xml`. Its folders become favourite folders, and
   each place is found in the open game even if OpenIV's game folder was elsewhere; places already saved are skipped.
 
 Favourites are kept per game in `settings.conf`.
 
-### Extracting
+## Extracting and exporting
 
-**Extract…** saves files, folders or whole archives, also several selected at once into one folder. It runs in the
-background, can be cancelled, and its output matches OpenIV's. What could not be extracted is listed at the end; the
-rest still arrives.
+**Extract…** (Ctrl+E) saves files, folders or whole archives as they are, also several selected at once into one folder.
+**Export to …** converts them on the way out. Both run in the background and can be cancelled. What could not be saved is
+listed at the end; the rest still arrives.
 
-**Extract as** (context menu and File menu) converts on the way out:
+### One file
+
+Right-click a file to see what it can be exported to:
+
+| File | Export to |
+|---|---|
+| Texture dictionaries, single textures, loose `.dds` | PNG, DDS |
+| Particle dictionaries (`.ypt`) | PNG, DDS (their textures) |
+| Models | glTF (`.glb`, opens in Blender and most 3D programs) |
+| GTA V models, texture dictionaries and audio containers | openFormats, OpenIV's text formats |
+| Audio containers (`.awc`) | WAV |
+| Metadata (`.ymap`, `.ytyp`, `.ymt`, …) | XML |
+| Game text (`.gxt2`, …) | text (`.oxt`, `.txt`) |
+| Scaleform movies (`.gfx`) | SWF |
+
+PNG is a plain picture; DDS keeps the game's own format with all mip levels.
+
+### Folders, archives and several files
+
+For these, right-click → **Export to** (or File → Export to) is a menu:
 
 | Entry | Result |
 |---|---|
 | Textures as PNG… / as DDS… | every texture dictionary becomes a folder named after it, with one image per texture |
 | Metadata as XML… | every metadata file becomes `name.ymap.xml` |
 | Models as glTF… | every model becomes `name.glb` with its textures inside |
-| Everything that can be converted… | all of the above |
+| Audio as WAV… | every audio container becomes a folder with one `.wav` per sound; music and speech streams become one `name.wav` |
+| Models, textures and audio as openFormats… | OpenIV's `.odr`, `.oft`, `.odd`, `.otd` and `.oac` with their folders (GTA V) |
+| Everything that can be converted… | PNG, XML, glTF and WAV |
 
-It works on the selection, on one row or on the open folder, and goes down into folders and archives. Files of a kind
-without a converter are extracted as they are, and the summary says how many.
+It goes down into folders and archives. Files of a kind without a converter are extracted as they are, and the summary
+says how many.
+
+### Show in File Explorer
+
+Right-click → **Show in File Explorer** selects the file in your system's file manager. For a file inside an archive it
+shows the archive. File → *Open game folder in file manager* opens the game folder.
 
 ## Menus and keyboard
 
-Every action is in the menu bar (File, Edit, View, Go, Favourites, Mods, Tools, Help) with its shortcut. Right-click a file for the actions that
-apply to it: open, view, extract, export, replace, rename, delete, duplicate to the `mods` folder, copy name or path.
-File → *Open game folder in file manager* shows the game folder in your system's file manager.
-
-The other windows have right-click menus too:
-
-- **XML window:** on a tree entry, expand or collapse, copy its name, its values or its XML, or *Show in XML* (jumps to
-  its line); on a value, copy the value or the name; on an XML line, copy the line or the whole XML.
-- **Viewer:** reset the view, look from the front, side or above, switch to the fly camera, export glTF (models) or
-  save PNG (textures), show or hide the details, copy the path, close.
-- **Text editor:** cut, copy, paste, select all, save, reload, unlock editing, wrap lines, show tabs, copy the path.
+Every action is in the menu bar (File, Edit, View, Go, Favourites, Mods, Tools, Help) with its shortcut. Right-click a file
+for the actions that apply to it, or the empty part of the list for the folder itself: new folder, import, select all,
+refresh. The other windows have right-click menus too.
 
 | Keys | Action |
 |---|---|
 | Arrow keys, Page Up/Down, Home/End | Move in the list |
 | Enter | Open |
+| Ctrl+Enter | Open the model or picture in the viewer |
 | Backspace or Alt+Up | Up one folder |
+| Alt+Left / Alt+Right | Back / forward |
 | Ctrl+L | Type a path |
 | Ctrl+F | Search |
 | Ctrl+Shift+F | Filter the list |
 | Ctrl+D | Add this place to the favourites |
+| Ctrl+E | Extract |
+| Ctrl+O | Install a package (`.oiv`) |
+| Ctrl+H | History |
 | F9 | Hide or show the preview |
 | Ctrl+1 / Ctrl+2 / Ctrl+3 | List / icons / large icons |
-| F2 / Delete | Rename / delete (in edit mode) |
+| F2 / Delete | Rename / delete, for files on disk: to the trash (in edit mode) |
+| Ctrl+Shift+N | New folder (in edit mode) |
 | Ctrl+Z | Undo |
+| Ctrl+, | Settings |
 | F1 | All keyboard shortcuts |
 
 ## Search
 
-The magnifier in the toolbar (or Ctrl+F) opens the search field; Enter searches, Esc or the × in the field folds it
-away again. Selecting a hit shows the same preview as the file does in its folder, also for files inside nested
-archives.
+The magnifier in the toolbar (or Ctrl+F) opens the search window. Type and press Enter. A double-click on a hit
+(or *Go to its folder*) selects it in the File Explorer, *List in main window* shows all hits there.
 
-OpenRAGE keeps a search index of the whole game. It is built once in about 30 seconds; after a game update only the
-archives that changed are read again.
+{{ <shot image="text-search.png" alt="The search window with its filters and the hits for zentorno" /> }}
+
+OpenRAGE keeps a search index of the whole game. It is built once in the background; after a game update only the
+archives that changed are read again. The status bar shows how far it is, and can stop it and go on later.
 
 ### What you can search for
 
@@ -159,30 +251,62 @@ archives that changed are read again.
 
 Game text is filtered to one language, by default your system language.
 
+### Filters
+
+**Filters** in the search window narrows the hits by file extension, archive or folder, kind, what has to match and
+size. You can also type them, with or without other words:
+
+| Operator | Meaning |
+|---|---|
+| `ext:ydr,ytd` | the name ends in one of these extensions |
+| `in:x64e.rpf`, `in:levels/gta5` | only in this archive or folder |
+| `kind:resource` | `file`, `resource`, `archive` or `folder` |
+| `only:name` | only `name`, `hash` or `text` hits |
+| `size:>1mb` | `>`, `>=`, `<`, `<=`, a range such as `10kb..2mb`, or an exact size |
+
+A minus in front turns `ext:`, `in:` and `kind:` around: `-ext:xml`, `-in:mods`.
+
 ### From the address bar
 
-Typing `?query` into the address bar searches as well; Back returns to the results.
+Typing `?query` into the address bar lists the hits in the main window; Back returns to the results.
 
 ## Settings
 
-**Settings** (gear button, File → Settings… or Ctrl+,) has four tabs, each divided into sections:
+**Settings** (gear button, File → Settings… or Ctrl+,) has four tabs. Changes apply at once; there is no Save button.
 
-- **Appearance:** *Colours* (the theme: light, dark or system; the accent colour: a preset or any colour of your own),
-  *Text* (the text size) and *File list* (list or icons, the file icons, how the list is grouped);
-- **Game:** *Open game* (*Switch game…*, *Add or change a game…*) and *At start* (whether to ask which game to open);
+{{ <shot image="settings.png" alt="The Appearance page of the settings: interface language, theme and accent colour" /> }}
+
+- **Appearance:**
+  - *Language*: the system's language, English, German or Spanish, see [Interface language](#interface-language);
+  - *Colours*: the theme (light, dark or system) and the accent colour;
+  - *Text*: the size of all text;
+  - *Animations*: *Reduce motion* makes pages, panels and dialogs appear at once;
+  - *File list*: list or icons, the file icons, how the list is grouped.
+- **Game:** *Open game* (*Switch game…*, *Add or change a game…*) and *At start* (whether to ask which game to open).
 - **Behaviour:**
-  - *Windows*: whether the history opens in its own window, and on Linux whether the window is opened on X11 (see
-    [dropping files on Linux](#dropping-files-on-linux));
-  - *Mods*: whether a copy of a game archive is kept before it is changed in place, and whether the mods
-    overlay is shown;
+  - *Windows*: whether the history, texture dictionaries and audio containers open in their own windows, and on Linux
+    whether the window is opened on X11 (see [dropping files on Linux](#dropping-files-on-linux));
+  - *Mods*: whether changes go [into the game files](@/modding.md#writing-into-the-game-files) instead of the `mods`
+    folder, whether a copy of a game archive is kept before it is changed in place, and whether the game is shown with mods;
   - *Updates*: whether OpenRAGE looks for a new version at start and whether pre-releases count (see
     [Updates](#updates));
+  - *Tours*: see [Guided tours](#guided-tours);
   - *Log*: how much goes into the [log file](#log-file);
-  - *GTA VI names*: a list of file names for GTA VI (see [GTA VI](@/gta-vi.md#names));
+  - *GTA VI names*: a list of file names for GTA VI (see [GTA VI](@/gta-vi.md#names)).
 - **Plugins** (also Tools → Plugins…): installing, which are on, their permissions, the plugin folder; see
   [plugins](#plugins).
 
-The sun/moon button in the action bar switches the theme quickly.
+### Interface language
+
+OpenRAGE speaks English, German and Spanish. It follows the system's language until you pick one under
+**Settings → Appearance → Language**; the change applies at once. Some messages and the details of files stay English.
+The German and Spanish texts were first translated by a machine, so corrections are welcome: the
+[translation guide](https://github.com/Two-Play/openRAGE/blob/develop/docs/translating.md) says how to help, also with a new
+language.
+
+### 3D without a graphics card
+
+When no graphics card can be used, the 3D views say so (*Software rendering*) and are drawn slowly by the processor.
 
 ### Dropping files on Linux
 
@@ -210,8 +334,8 @@ single start, `OPENRAGE_LOG=debug` (or another level) overrides it.
 ## Plugins
 
 Plugins add previews and actions for file types OpenRAGE does not handle itself. They are WebAssembly programs that run
-in a sandbox: a plugin sees only the files you open with it and, if you allow it, reads the game's files. It cannot
-change anything, open other files or go online.
+in a sandbox: a plugin sees only the files you open with it. If you allow it, it can also read the game's files or change
+them (see *Changing files* below). It cannot open other files on your computer or go online.
 
 - **Install:** **Settings → Plugins → Install plugin…** installs a plugin package (`.orp`); opening an `.orp` with
   OpenRAGE (a double-click, once OpenRAGE is the file manager's app for it; the Flatpak sets that up) does the same. You first see what the plugin is, what it may do and its SHA-256 checksum (compare it with
@@ -232,7 +356,7 @@ change anything, open other files or go online.
   a folder you pick. Some actions also work on whole folders and archives (progress in the status bar, **Cancel**
   stops), and some ask for a file first, like the patch for **Apply text patch…**.
 - **Changing files:** plugins with the *write-mods* permission can change game files. That only works while editing
-  is unlocked; the changes go into the `mods` folder, never into the game's own files, and each run is one entry in
+  is unlocked; the changes go into the `mods` folder (or into the game's archives, if you chose to write there), and each run is one entry in
   **History** that you can undo.
 - **Tools:** some plugins add a small window of their own to the **Tools** menu, such as *Hex tools*' number
   converter: fill in the fields and the result follows as you type; **Copy result** copies it.

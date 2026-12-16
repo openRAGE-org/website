@@ -89,8 +89,7 @@ CI builds the image and OpenRAGE inside it whenever the environment or the depen
 - **`main`** holds what is released. It only takes pull requests from `develop` (a release) or from a `hotfix/…`
   branch (an urgent fix, merged back into `develop` afterwards); the *Branch flow* check refuses others.
 - Both branches are protected: no direct pushes, no force pushes, no deleting; changes need a pull request with the
-  *test* and *licenses* checks passing. Pull requests that only touch the website or documentation skip those checks
-  (CI ignores such changes), so a maintainer merges them as an admin.
+  *test* and *licenses* checks passing. Pull requests that only touch documentation skip the tests.
 
 A release: open a pull request from `develop` into `main`, merge it, then tag `main` (below).
 
@@ -122,11 +121,24 @@ cargo fetch --locked
 python3 dev/third_party_licenses.py
 ```
 
-CI checks that both files are current (`python3 dev/third_party_licenses.py --check`). The licenses page copies the
-JSON into `site/data/` when the website is built; do the same (`mkdir -p site/data && cp
-crates/openrage-app/src/third_party_licenses.json site/data/`) before `zola serve`.
+CI checks that both files are current (`python3 dev/third_party_licenses.py --check`). The licenses page is made
+from the JSON when the website is built; the website has a repository of its own,
+[openRAGE-org/website](https://github.com/openRAGE-org/website), and its README says how to preview it.
 
 Credits for format knowledge and ported code go into `NOTICE.md` by hand; the About dialog shows its sections.
+
+## Fuzzing
+
+Game files come from anywhere, so a damaged one must never crash OpenRAGE. The `fuzz/` folder has targets that feed
+random input to the file parsers, with [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz) and a nightly toolchain.
+CI replays the stored seed inputs on every change; longer runs are done by hand. How to run them and what to do with a
+finding: [`fuzz/README.md`](https://github.com/Two-Play/openrage/blob/develop/fuzz/README.md).
+
+## Translations
+
+The source language of the interface is English; German and Spanish come with the program. You can add or correct a
+translation without knowing Rust: see
+[Translating OpenRAGE](https://github.com/Two-Play/openrage/blob/develop/docs/translating.md).
 
 ## Project layout
 
@@ -134,17 +146,18 @@ Credits for format knowledge and ported code go into `NOTICE.md` by hand; the Ab
 |---|---|
 | `rage-core` | shared primitives: hashing (joaat), positional I/O |
 | `rage-crypto` | AES / NG ciphers, Rockstar's XXTEA, key discovery in the user's executable, key cache |
-| `rage-rpf` | RPF7 reader and OpenIV-style writer, virtual file system over nested archives |
+| `rage-tfit2` | the cipher of RDR2's archives (AGPL-3.0) |
+| `rage-rpf` | archives of all supported games: readers, writers (GTA V, GTA IV, RDR2) and a virtual file system over nested archives |
 | `rage-index` | SQLite search index: names, hash dictionary, FTS5 full text, incremental updates |
-| `rage-resource` | RSC7 resources: page layout, virtual pointers into system/graphics memory |
+| `rage-resource` | resource files (RSC7 and its relatives): page layout, virtual pointers into system/graphics memory |
 | `rage-formats` | game formats: textures, models, audio, animations, metadata (meta/PSO/RBF → XML), text tables |
 | `rage-mods` | OpenIV `mods` folder: overlay resolution, folder comparison, change lists |
 | `openrage-app` | settings, key setup, game detection, extraction, model and format logic shared by CLI and GUI |
 | `openrage-plugins` | plugin host: manifests, discovery, permissions, the wasmtime sandbox; the plugin interface (`wit/plugin.wit`) |
 | `openrage-cli` | the `openrage` command-line tool |
-| `openrage-gui` | the Slint explorer (`openrage-gui`) |
+| `openrage-ui` | the windows and controls in [Slint](https://slint.dev), and their translations |
+| `openrage-gui` | the explorer (`openrage-gui`): what happens behind the windows, and the 3D drawing |
 
-`plugins/` is a separate Cargo workspace built for `wasm32-wasip2`: the plugin SDK, the example plugins and a test
-plugin. `cargo test` builds them and runs them in the host (`crates/openrage-plugins/tests`).
-
-The UI language is English; the GUI is built with Slint's translation support so further languages can be added.
+`plugins/` is a separate Cargo workspace built for `wasm32-wasip2` with a test plugin; `cargo test` builds it and runs it
+in the host (`crates/openrage-plugins/tests`). The plugin SDK, the example plugins and the GTA VI script decompiler live in
+[openRAGE-org/openrage-plugins](https://github.com/openRAGE-org/openrage-plugins); releases include the built plugins.

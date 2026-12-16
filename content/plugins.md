@@ -17,8 +17,7 @@ memory and a time limit. The same `.wasm` runs on Linux, Windows and macOS.
 > The plugin API is at version **0.3** and may still change: plugins name the version they were built for and
 > OpenRAGE only loads plugins for its own version (older plugins need `api = "0.3"` and a rebuild with the new SDK).
 > Plugins work in the explorer (file list, preview pane, context menu, **Settings → Plugins**) and from the
-> [command line](@/cli.md#plugins). Plugins are shared as packages (`.orp`). Next: openFormats export and importers
-> into game formats.
+> [command line](@/cli.md#plugins). Plugins are shared as packages (`.orp`). Next: more importers into game formats.
 
 ## What plugins can do
 
@@ -33,27 +32,29 @@ memory and a time limit. The same `.wasm` runs on Linux, Windows and macOS.
 | **Metadata as XML** (`.ymt`, `.ymap`, `.ytyp`, `.meta`, PSO, RBF): no binary parsing in the plugin | ✅ (`load-xml`, read only) |
 | **Change** game files: into the `mods` folder, as one step the user can undo | ✅ with `write-mods`, in `modify` actions |
 | **Tools** with a window of their own: fields the user fills in, a result the plugin computes (Tools menu) | ✅ (`[[tools]]`) |
-| openFormats export, importers into game formats | planned |
+| A game model built from the plugin's meshes (GTA V Enhanced, preview) | ✅ (`build-model`) |
+| More importers into game formats | planned |
 
 ## Quick start (Rust)
 
-The example plugin [`plugins/examples/strings`](https://github.com/Two-Play/openrage/tree/main/plugins/examples/strings)
+The example plugin [`examples/strings`](https://github.com/openRAGE-org/openrage-plugins/tree/main/examples/strings)
 shows the readable text in files nothing else can display, and exports it. Copy its folder to start your own:
 
 ```sh
 rustup target add wasm32-wasip2
-cd plugins/examples/strings
+git clone https://github.com/openRAGE-org/openrage-plugins.git
+cd openrage-plugins/examples/strings
 cargo build --release --target wasm32-wasip2
 ```
 
-Outside the OpenRAGE repository, depend on the SDK by path or git:
+In a repository of your own, depend on the SDK by git:
 
 ```toml
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-openrage-plugin-sdk = { git = "https://github.com/Two-Play/openrage" }
+openrage-plugin-sdk = { git = "https://github.com/openRAGE-org/openrage-plugins" }
 ```
 
 A plugin implements the `Plugin` trait and exports it:
@@ -101,7 +102,7 @@ Pack it into a plugin package (`.orp`), a ZIP file with `plugin.toml`, the compo
 (`README*`, `LICENSE*`, `CHANGELOG*`, `NOTICE*`, `COPYING*` from the plugin folder):
 
 ```sh
-openrage plugin pack plugins/examples/strings --wasm plugins/target/wasm32-wasip2/release/strings.wasm
+openrage plugin pack examples/strings --wasm target/wasm32-wasip2/release/strings.wasm
 # Packed Strings 0.1.0 into strings-0.1.0.orp (…)
 # SHA-256: …
 ```
@@ -175,7 +176,7 @@ Unknown keys, permissions or categories are errors, so typos show up in `openrag
 
 A tool is a small window in the **Tools** menu (and `openrage plugin tool` on the command line): OpenRAGE draws the
 fields the plugin declares, and shows what the plugin computes from them, again whenever a value changes. The example
-[`plugins/examples/hex-tools`](https://github.com/Two-Play/openrage/tree/main/plugins/examples/hex-tools) is a number
+[`examples/hex-tools`](https://github.com/openRAGE-org/openrage-plugins/tree/main/examples/hex-tools) is a number
 converter: type `0x1F`, `-1`, `1.5` or a name, and see it as decimal, hex, bytes, float bits and its RAGE hash.
 
 ```toml
@@ -292,7 +293,7 @@ interfaces, but they give it no files, sockets, arguments or environment.
 
 ## Licences
 
-OpenRAGE is GPL-3.0-only. The plugin interface (`plugin.wit`), the SDK (`plugins/sdk`) and the examples are
+OpenRAGE is GPL-3.0-only. The plugin interface (`plugin.wit`), the [SDK and the examples](https://github.com/openRAGE-org/openrage-plugins) are
 **MIT OR Apache-2.0**, so you can publish plugins under any licence. GPL-compatible licences are welcome, but not
 required. Plugins are not part of OpenRAGE; their authors are responsible for them.
 
@@ -329,7 +330,7 @@ Y up (OBJ, glTF) need `(x, y, z) → (x, z, −y)` and `v → 1 − v` on the wa
 
 ## Example: models in and out
 
-[`plugins/examples/obj-tools`](https://github.com/Two-Play/openrage/tree/main/plugins/examples/obj-tools):
+[`examples/obj-tools`](https://github.com/openRAGE-org/openrage-plugins/tree/main/examples/obj-tools):
 
 - **Export as OBJ…** on `.ydr`, `.yft`, `.ydd`, `.wdr`, `.wdd`, `.wft` (also on whole folders): writes `name.obj`,
   `name.mtl` and one PNG per texture. It only calls `load-model` and `load-texture`, so it works for every game
@@ -349,7 +350,7 @@ for m in &model.materials {
 
 ## Example: changing game files
 
-[`plugins/examples/gxt2-patch`](https://github.com/Two-Play/openrage/tree/main/plugins/examples/gxt2-patch) applies an
+[`examples/gxt2-patch`](https://github.com/openRAGE-org/openrage-plugins/tree/main/examples/gxt2-patch) applies an
 OpenIV text file (`.oxt`, lines like `LABEL = text`) to a GTA V text table: right-click a `.gxt2`, **Apply text
 patch…**, choose the `.oxt`. Its lines replace or add entries; the patched table goes into the `mods` folder. The
 important parts:

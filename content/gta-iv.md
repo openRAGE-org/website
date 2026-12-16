@@ -10,7 +10,7 @@ toc = true
 
 ## Setup
 
-Choose the GTA IV folder in the setup dialog, or under **File → Switch game… → Add a game…**. The Steam folder
+Choose the GTA IV folder in the setup dialog and click **Open**, or under **File → Switch game… → Add a game…**. The Steam folder
 `Grand Theft Auto IV` and the `GTAIV` folder inside it both work.
 
 OpenRAGE finds the archive key in your own `GTAIV.exe` by a checksum and keeps it in `gta4.keys` in your config folder.
@@ -66,7 +66,7 @@ Most files are in `.img` archives, a few in `.rpf` archives (the audio archives 
 
 ## Textures
 
-Texture dictionaries (`.wtd`) open like GTA V's: preview, viewer and export as DDS or PNG. GTA IV stores DXT1/3/5 and
+Texture dictionaries (`.wtd`) open like GTA V's: preview, a window of their own and export as DDS or PNG. GTA IV stores DXT1/3/5 and
 uncompressed 32-bit textures.
 
 In edit mode, textures can be replaced from a DDS file, added and removed, as in GTA V; the changed dictionary goes
@@ -233,7 +233,7 @@ debris) are not shown.
 GTA IV has no `mods` folder. With [FusionFix](https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix) installed, the game
 loads files from the `update` folder next to `GTAIV.exe` in place of the originals at the same path, so
 `update/pc/models/cdimages/vehicles.img` replaces `pc/models/cdimages/vehicles.img`. OpenRAGE writes every change
-there, as it uses the `mods` folder for GTA V; the game folder itself stays untouched. Without FusionFix the game
+there, as it uses the `mods` folder for GTA V; the game's own files stay untouched. Without FusionFix the game
 ignores the `update` folder, and OpenRAGE says so when you make a change.
 
 - **Archives (`.img`, `.rpf`):** the first change copies the whole archive into the `update` folder; that copy is
@@ -241,6 +241,9 @@ ignores the `update` folder, and OpenRAGE says so when you make a change.
   Resources (`.wtd`, `.wdr`, `.wft`, …) keep their type and flags from their header. The table of an `.rpf` is written
   the way the game's own are (same order, encrypted again with the key from your `GTAIV.exe`); `openrage verify
   --rebuild` checks this against every `.rpf` of the game without writing anything.
+- **Archives changed with OpenRAGE 0.8 or older:** some resources were written with a wrong flag. Version 0.9 writes it
+  correctly, and repairs an older archive the next time you change something in it. This has not been confirmed in the
+  game yet.
 - **Audio (`.rpf`, RPF3):** these archives store only a hash of each name (joaat of the lower-case name); OpenRAGE
   shows the names the game's audio configuration gives. Replace an entry by importing a file under its name (or its
   hash, `061b65da`); a new entry's name is hashed, and OpenRAGE remembers it (in `update/.openrage/audio-names.txt`)
@@ -266,13 +269,13 @@ openrage undo
 ### Writing into the game files
 
 Without FusionFix, or if you prefer it, changes can go into the game's own files instead. Tick **Write directly into
-the game files** in the **Unlock editing** dialog, or run `openrage write-target game`; `openrage write-target update`
+the game files** under *Advanced options* in the **Unlock editing** dialog, turn it on in **Settings → Behaviour → Mods**, or run `openrage write-target game`; `openrage write-target update`
 switches back. The choice is remembered per game.
 
 - Before a game file is changed for the first time, OpenRAGE keeps its original in `update/.openrage/originals/` (the
   game does not load anything from there). Make sure there is room for a copy of each archive you change.
-- Every change is still recorded in **History** and can be undone step by step. **Changes** lists them as
-  "in the game".
+- Every change to an archive is still recorded in **History** and can be undone step by step. **Changes** lists them
+  as "in the game".
 - **History → Restore game files** (or `openrage originals --restore-all`) puts every kept original back; the
   changes made to those files then leave the history.
 - If the `update` folder already holds a copy of a file, OpenRAGE refuses to change the game's own file: the game

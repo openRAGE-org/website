@@ -22,16 +22,37 @@ openrage extract common.rpf/data/cargens.meta -o out/
 openrage extract x64a.rpf -o out/              # whole archive
 openrage extract some.rpf -o out/ --expand-archives
 openrage extract a.ytd b.yft data/ -o out/     # several paths into one folder
-openrage extract adder.ytd adder.yft -o out/ --as all   # convert: png, dds, xml, glb or all (PNG, XML and glTF)
+openrage extract adder.ytd adder.yft -o out/ --as all   # convert while extracting (see below)
 openrage index                                 # build / update the search index
 openrage search weapon_pistol                  # names + full text, shows matching lines
 openrage search 0xB779A091                     # hash lookup
 openrage search Pegassi --lang american        # game text in another language (or `all`)
+openrage search "adder ext:yft,ytd -in:mods"     # narrowed down with operators (see below)
 openrage search adder --json                   # with archive, path inside it, offset and stored size
 ```
 
-With `--as`, texture dictionaries become a folder of images, metadata files `name.xml` and models `name.glb`; files
-without a converter are written as they are.
+`--as` takes one of these; files without a converter are written as they are:
+
+| `--as` | Converts |
+|---|---|
+| `png`, `dds` | texture dictionaries, particle textures (`.ypt`) and loose `.dds` files to a folder of images |
+| `xml` | metadata to `name.xml` |
+| `glb` | models to glTF with their textures |
+| `wav` | audio containers to WAV files |
+| `openformats` | GTA V models, texture dictionaries and audio to OpenIV's text formats |
+| `all` | `png`, `xml`, `glb` and `wav` together |
+
+Operators narrow a search down, and may stand alone. The search box in the window knows the same ones:
+
+| Operator | Finds |
+|---|---|
+| `ext:ydr,ytd` | names ending in one of these |
+| `in:x64e.rpf` | files below that archive or folder |
+| `kind:resource` | `file`, `resource`, `archive` or `folder` |
+| `only:name` | only hits in the `name`, `hash` or `text` |
+| `size:>1mb` | by size: `>`, `>=`, `<`, `<=`, or a range `10kb..2mb` |
+
+`ext:`, `in:` and `kind:` take a minus in front to leave something out: `-ext:xml`.
 
 The index (`openrage index`) is an SQLite file. Its `entries` table has, besides `vpath` (the path from the game
 folder), the path inside the archive (`inner_path`), the byte `offset` of the entry's stored data from the start of
@@ -74,8 +95,6 @@ openrage cutscene pc/anim/cuts.img/b_1.cut --models --map 40   # a cutscene: cas
 openrage verify --cutscenes                    # every .cut: sections, clips, camera and models
 openrage put admiral.wtd pc/models/cdimages/vehicles.img/   # edit: GTA IV uses the update folder (needs FusionFix)
 openrage put handling.dat common/data/          # loose files go to update/<same path>
-openrage write-target game                     # GTA IV: write into the game files instead (originals kept)
-openrage originals [--restore PATH | --restore-all] [-y]   # GTA IV: kept originals, put them back
 ```
 
 ## Formats: textures, models, audio, animations, metadata, text
@@ -89,6 +108,7 @@ openrage model …/vehicles.rpf/adder.yft                       # meshes, shader
 openrage model …/adder.yft --export adder.glb                  # glTF with embedded textures
 openrage model …/adder.yft --render adder.png [--yaw 1.2]      # software-rendered image
 openrage export-openformats …/prop_x.ydr -o out/              # OpenIV openFormats: .odr/.oft/.odd/.otd + .mesh, .skel, .dds
+openrage export-openformats …/boar_near.awc -o out/           # sounds: .oac with its .wav files
 openrage audio x64/audio/sfx/RADIO_02_POP.rpf/alright.awc --export out/   # sounds → .wav
 openrage audio x64/audio/audio_rel.rpf/config/game.dat151.rel          # audio data: kind, entries, entry types
 openrage audio x64/audio/audio_rel.rpf/config/game.dat151.rel --find adder   # also --entries, --entry NAME
@@ -105,9 +125,10 @@ openrage media …/scaleform_generic.rpf/hud.gfx [--swf hud.swf]   # Scaleform m
 openrage natives natives.json                  # native names for script disassembly
 openrage rdr2-keys --dump RDR2.dmp <RDR2>      # RDR2 archive keys from a memory dump of the running game
 openrage rdr2-keys --file secrets.bin <RDR2>   # … or from a key file
-openrage rdr2-names <RDR2>                     # find RDR2 file names in the game's files (cached)
+openrage rdr2-names <RDR2>                     # find RDR2 file names in the game's files (the GUI does this by itself)
 openrage gta6-names --download                 # GTA VI: download a list of more file names (see the GTA VI page)
 openrage --game <GTA VI> gta6-names --count    # GTA VI: how many files have a name, without and with the list
+openrage --game <GTA VI> ttpf textures.rpf/….ttpf --count 20 -o out/   # GTA VI: textures of a pool as PNG
 openrage rpf8 --list <RDR2>/common_0.rpf       # RDR2 archive contents
 openrage rpf8 --text <RDR2>                    # read every RDR2 text table (.yldb)
 openrage rpf8 --meta <RDR2>                    # convert all RDR2 metadata (.ymap, .ytyp, .ymt, .ymf) to XML
@@ -143,6 +164,14 @@ openrage import-openformats x64i.rpf/…/prop_x.ydr out/prop_x.odr --mods   # ed
 openrage oiv info mod.oiv                      # what a package would change
 openrage oiv install mod.oiv                   # install into the mods folder
 openrage oiv list / oiv uninstall "Name 1.0" [-y]   # installed packages, uninstall
+openrage oiv export --list                     # the changes in the mods folder that would go into a package
+openrage oiv export -o my-mod.oiv --name "My mod" --author Me [--only update/update.rpf]   # make the package
+openrage oiv pack my-folder/ -o my-mod.oiv     # a package from a folder laid out like the game
+openrage archive new empty.rpf                 # a new, empty archive (RPF7, GTA V)
+openrage archive pack my-folder/ -o new.rpf    # … or with the content of a folder; `x.rpf` subfolders become archives
+openrage dlc new mycars --kind vehicles --from files/ --dry-run   # a GTA V DLC pack: show where the files would go
+openrage dlc new mycars --kind vehicles --from files/             # … create it in the mods folder, with dlclist.xml
+openrage dlc new mycars --kind vehicles --from files/ --oiv mycars.oiv   # … or as a package to share
 openrage asi                                   # GTA V: ASI loader, Script Hook V, .asi mods, why they would not load
 openrage asi disable NativeTrainer.asi         # put a mod aside (asi enable … puts it back)
 openrage asi install Speedo.asi                # copy into the game folder (openrage undo removes it)
@@ -151,7 +180,14 @@ openrage history                               # changes made to the mods folder
 openrage undo                                  # revert the newest change
 openrage mods                                  # files in the OpenIV mods folder
 openrage mods --changes [--deep]               # every added/removed/modified entry
+openrage write-target                          # where changes go: `update` (mods, update or lml/replace folder) or `game`
+openrage write-target game                     # write into the game's own files instead (originals kept; not GTA VI)
+openrage originals [--restore PATH | --restore-all] [-y]   # kept originals, put them back
 ```
+
+`dlc new --kind` is `empty`, `vehicles` or `stream` (models, textures, collisions and maps). Packages take `--name`,
+`--version`, `--author`, `--web`, `--description`, `--description-file` and `--icon`. `openrage <command> --help` lists
+everything.
 
 ## Updating
 
