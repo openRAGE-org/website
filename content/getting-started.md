@@ -102,14 +102,14 @@ offers pre-releases (betas and release candidates) too. On the command line: `op
 <div class="callout">
 
 **On first start, OpenRAGE opens a setup dialog.** It finds your Steam installation and takes the archive keys from
-your own copy of the game: check the game folder and click **Derive keys**. For GTA V Legacy that is usually all.
+your own copy of the game: check the game folder and click **Open**. For GTA V Legacy that is usually all.
 
 </div>
 
 - **GTA V Enhanced** (`GTA5_Enhanced.exe`) no longer stores all keys in the executable, and **some updates of GTA V
   Legacy** (`GTA5.exe`) do not either. The setup then asks for a key blob (`magic.dat`). OpenRAGE ships no keys; it
   uses the key blob of [CodeWalker](https://github.com/dexyfex/CodeWalker), the same one for both editions:
-  - click **Download from CodeWalker…** under *Key blob* and confirm: OpenRAGE downloads
+  - click **Download…** beside *Key blob* and confirm: OpenRAGE downloads
     [`magic.dat` from CodeWalker's repository](https://github.com/dexyfex/CodeWalker/blob/master/CodeWalker.Core/Resources/magic.dat),
     checks that it is that exact file and saves it in its settings folder; or
   - download it yourself from that link and choose it with **Browse…**.
@@ -132,22 +132,38 @@ More on the [GTA IV page](@/gta-iv.md).
 
 ### Red Dead Redemption 2
 
-RDR2's keys come from your running game and are set up on the command line, in three steps.
+RDR2's keys come from your running game and are set up once on the command line. The rest happens in the window.
 See [Red Dead Redemption 2](@/rdr2.md#setup).
+
+### GTA VI
+
+GTA VI can be explored, not changed. Choose its folder in the same dialog; see [GTA VI](@/gta-vi.md#setup).
+
+## Finding your way around
+
+The first time you open a part of the program, a short **tour** explains it. You can skip it, and start it again under
+**Help → Tour of this view**. The interface is available in English, German and Spanish
+(**Settings → Appearance → Language**).
+
+On the left you switch between the areas: the **Explorer** with the game's files, **ModHub** for everything about mods,
+the **World map** and, for GTA V, the **asset explorer** with pictures of vehicles, weapons, peds and props. More in
+[Explorer and search](@/guide.md).
 
 ## Coming from OpenIV
 
 Nothing to migrate: OpenRAGE works with what you already have.
 
 - **Your `mods` folder stays as it is.** OpenRAGE reads it the way OpenIV.asi does, marks modded files, and writes
-  its own edits there too. Toggle **Mods** in the toolbar to see what your mods change.
+  its own edits there too. **Mods → Preview with mods** shows the game as it looks with your mods.
 - **`.oiv` packages install as in OpenIV** (format 2.x), but you see every change before it is written, and you can
-  uninstall a package later from **History**.
+  uninstall a package later from **History**. You can also [make packages](@/modding.md#creating-a-package) yourself.
 - **Same output:** DDS textures, WAV audio and `.oxt` game text match OpenIV's exports.
 - **Same safety:** OpenRAGE starts read-only; **Read-only → Editing** unlocks changes, like OpenIV's edit mode.
 - **Your favourites come along:** Favourites → *Import from OpenIV…* reads OpenIV's `Favorites.xml`
   ([more](@/guide.md#favourites)).
-- **New:** undo for every change, search across the whole game, Linux, GTA V Enhanced and RDR2.
+- **openFormats:** models, textures and sounds export to OpenIV's text formats (`.odr`, `.otd`, `.oac`, …).
+- **New:** undo for changes in archives, search across the whole game, pictures of vehicles, weapons, peds and props,
+  Linux, GTA V Enhanced and RDR2.
 - **Model import is a preview:** OBJ models replace GTA V Enhanced props and vehicle bodies
   ([how](@/modding.md#models-preview)). For other kinds of models keep OpenIV; both tools share the same `mods` folder.
 
@@ -157,7 +173,7 @@ Nothing to migrate: OpenRAGE works with what you already have.
 |---|---|
 | find my way around and search the game | [Explorer and search](@/guide.md) |
 | see what each file format shows | [Viewing files](@/viewers.md) |
-| change files and install `.oiv` packages | [Modding](@/modding.md) |
+| change files, install or make `.oiv` packages | [Modding](@/modding.md) |
 | use a terminal or scripts | [Command line](@/cli.md) |
 | build OpenRAGE myself | [Build from source](@/development.md#build-from-source) |
 

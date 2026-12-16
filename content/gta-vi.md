@@ -25,7 +25,7 @@ alt = "OpenRAGE flying over the map of GTA VI at dusk: villas on an island, towe
 [[extra.features]]
 icon = "🗺️"
 title = "The map in 3D"
-text = "The whole world from afar; details load where you fly."
+text = "The whole world from afar; details load where you fly (beta)."
 
 [[extra.features]]
 icon = "🗂️"
@@ -146,13 +146,14 @@ a recovery view: their files are found by their content, grouped by type and off
 
 ## The map
 
-**Tools → Map of the game (3D)…** shows the whole world. The search index must be complete; the first time, all map
+**World map** on the left of the window, or **Tools → Map of the game (3D)…**, shows the whole world (beta). The search index must be complete; the first time, all map
 files are read, which takes a minute or two. A single `.#map` opens as XML; **Show in 3D** there puts its objects
 together with those around it. Interiors are not filled yet.
 
 **Fly (F)** flies through it: W A S D move, Q and E go down and up, Shift is faster, dragging looks around and the wheel
 sets the speed. In the whole map, details are loaded where the camera is, as the game's own levels of detail tell.
-**View** beside it sets the time of day, brightness, haze, the sea, the field of view and how far details reach.
+**View** beside it sets the time of day, brightness, haze, the sea, the field of view and how far details reach. **Levels of detail** there can tint each model by the level it
+belongs to, to see what the game would draw where.
 
 ## Names
 
@@ -169,16 +170,15 @@ changed.
 
 OpenRAGE ships no list. A contributor collected one in their repository:
 [`rpf9-names.txt`](https://github.com/bosseurdinternet/openrage/blob/7d4641fd86ddda6a166fd27e377d34c293a253eb/dictionaries/rpf9-names.txt)
-(about 1.7 MB). With it, the files with a name go up from 35 % to 41 % of the game; almost all textures and most
+(about 1.7 MB). With it, the files with a name go up from about 35 % to 41 % of the game; almost all textures and most
 animations get their names:
 
 | Archive | Named without the list | With the list |
 |---|---|---|
-| All archives | 435,594 of 1,255,039 (34.7 %) | 511,655 (40.8 %) |
+| All archives | 438,288 of 1,255,039 (34.9 %) | 514,049 (41.0 %) |
 | `textures.rpf` | 3.1 % | 99.4 % |
 | `anim.rpf` | 71.5 % | 90.9 % |
 | `audio.rpf` | 0 % | 32.8 % |
-| `pack/story000/story000.rpf` | 10.8 % | 23.1 % |
 
 When a GTA VI game is opened for the first time, OpenRAGE asks whether to download it. Later, use
 **Settings → Behaviour**: **Download list…** fetches exactly the version linked above (checked by its SHA-256),

@@ -3,7 +3,7 @@
 # TOML note: plain keys must stay above the first [table] / [[list]] entry.
 # Strings are Markdown (links, `code`, **bold**). Images are file names in static/images/.
 title = "OpenRAGE – the open-source OpenIV successor"
-description = "OpenRAGE is the free, open-source successor to OpenIV: mod GTA V (Legacy and Enhanced) and explore Red Dead Redemption 2 on Linux, Windows and macOS, with OpenIV's mods folder and .oiv packages, plus undo."
+description = "OpenRAGE is the free, open-source successor to OpenIV: mod GTA V (Legacy and Enhanced) and explore Red Dead Redemption 2 on Linux, Windows and macOS, with OpenIV's mods folder, .oiv packages, DLC packs and undo."
 
 [extra]
 # Small line above the headline.
@@ -66,9 +66,24 @@ title = "Explorer"
 text = "Archives, even nested ones, open like folders; favourites, imported from OpenIV too."
 
 [[extra.features]]
+icon = "🚙"
+title = "Asset explorer"
+text = "GTA V's vehicles, weapons, peds and props with pictures, search and filters."
+
+[[extra.features]]
+icon = "🗺️"
+title = "World map"
+text = "Fly through the whole map in 3D: GTA V, GTA IV, RDR2 and GTA VI (beta)."
+
+[[extra.features]]
+icon = "📦"
+title = "Make mods"
+text = "Build `.oiv` packages, new archives and DLC packs for GTA V, step by step."
+
+[[extra.features]]
 icon = "🔎"
 title = "Search"
-text = "Names, hashes and full text of the whole game in milliseconds."
+text = "Names, hashes and full text of the whole game in milliseconds, with filters."
 
 [[extra.features]]
 icon = "🖼️"
@@ -78,12 +93,12 @@ text = "Every GTA V format incl. BC7: view, export, replace, add, remove."
 [[extra.features]]
 icon = "🚗"
 title = "Models and animations"
-text = "Complete vehicles and peds on the GPU, animated, with glTF export."
+text = "Complete vehicles and peds, animated, in their colours and liveries; glTF export."
 
 [[extra.features]]
 icon = "🔊"
 title = "Audio"
-text = "Every sound and radio track, with waveform and WAV export."
+text = "Every sound and radio track, with WAV export; replace GTA V's sounds with your own."
 
 [[extra.features]]
 icon = "📄"
@@ -110,65 +125,113 @@ text = "Disassembled scripts; particle effects with their textures and models."
 
 [[extra.screenshots]]
 image = "model-viewer.png"
-width = 1155
-height = 798
-alt = "A sports car painted orange in the model viewer, with its parts list"
+width = 1300
+height = 845
+alt = "A red sports car in the 3D viewer, with the panel for its colours and materials"
 title = "Model viewer"
-caption = "paint, parts, materials, glTF export"
+caption = "colours, parts, materials, glTF export"
+
+[[extra.screenshots]]
+image = "assets-vehicles.png"
+width = 1512
+height = 945
+alt = "The Vehicles area of the asset explorer: cards with pictures of cars, planes and bikes, with classes to filter by"
+title = "Asset explorer"
+caption = "vehicles, weapons, peds and props"
+
+[[extra.screenshots]]
+image = "world-map.webp"
+width = 1512
+height = 945
+alt = "The hills of Los Santos with the observatory in the map window, with the View panel"
+title = "World map"
+caption = "fly through the whole game (beta)"
+
+[[extra.screenshots]]
+image = "modhub.png"
+width = 1512
+height = 945
+alt = "The ModHub page with cards for packages, creating a package, DLC packs, ASI mods and your changes"
+title = "ModHub"
+caption = "everything about mods in one place"
+
+[[extra.screenshots]]
+image = "oiv-install.png"
+width = 1100
+height = 720
+alt = "The window that installs an .oiv package, with the list of files it adds and replaces"
+title = "OpenIV packages"
+caption = "see every change before it is made"
+
+[[extra.screenshots]]
+image = "dlc-pack.png"
+width = 860
+height = 580
+alt = "The wizard for a new DLC pack, at the step that asks what goes into it"
+title = "DLC packs"
+caption = "add cars without replacing any"
+
+[[extra.screenshots]]
+image = "audio-player.png"
+width = 980
+height = 640
+alt = "The audio player with the list of sounds in a container"
+title = "Audio player"
+caption = "play, export, replace"
 
 [[extra.screenshots]]
 image = "favourites.png"
 width = 1512
 height = 945
-alt = "The Favourites menu with folders of saved places in a GTA V vehicles archive"
+alt = "The Favourites menu with folders of saved places, over a GTA V vehicles archive"
 title = "Favourites"
 caption = "in folders, imported from OpenIV"
 
 [[extra.screenshots]]
 image = "settings.png"
-width = 945
-height = 651
-alt = "The Behaviour page of the settings: windows, mods, updates, log and GTA VI names"
+width = 1000
+height = 760
+alt = "The Appearance page of the settings: interface language, theme and accent colour"
 title = "Settings"
-caption = "updates, log, mods folder"
+caption = "language, colours, updates"
 
 [[extra.screenshots]]
 image = "ped-animation.png"
-width = 1155
-height = 798
-alt = "A pedestrian in a suit playing a walking animation"
+width = 1300
+height = 845
+alt = "A pedestrian in a suit playing a walking animation in the 3D viewer, with the list of clips"
 title = "Animations"
 caption = "clips play on complete peds"
 
 [[extra.screenshots]]
 image = "nav-mesh.png"
-width = 1155
-height = 798
-alt = "A nav mesh shown in 3D, coloured by kind of ground"
+width = 1300
+height = 845
+alt = "A nav mesh shown in 3D, coloured by kind of ground, with the list of kinds"
 title = "Nav meshes"
 caption = "where peds walk, in 3D"
 
 [[extra.screenshots]]
 image = "textures.png"
-width = 1512
-height = 945
-alt = "A texture dictionary with a preview of its textures"
+width = 1300
+height = 845
+alt = "The texture window with the markings of an ambulance"
 title = "Textures"
 caption = "preview, export, replace"
 
 [[extra.screenshots]]
 image = "text-search.png"
-width = 1512
-height = 945
-alt = "Full-text search finding the Zentorno in the vehicle data"
+width = 1155
+height = 756
+alt = "The search window with its filters and the hits for zentorno"
 title = "Search"
-caption = "names, hashes and full text"
+caption = "names, hashes and full text, with filters"
 
 [[extra.screenshots]]
 image = "xml-view.png"
 width = 1155
 height = 756
-alt = "A map placement file as highlighted XML"
+alt = "A map placement file in the metadata window: its structure as a tree and the values beside it"
 title = "Metadata"
 caption = "maps and archetypes as XML"
 
@@ -185,16 +248,16 @@ none = "– Not yet"
 name = "GTA V"
 variant = "Legacy & Enhanced"
 archives_status = "ok"
-archives = "RPF7 read, incl. nested archives; edit in place in the mods folder, with undo"
+archives = "RPF7 read, incl. nested archives; edit in place in the mods folder, with undo; new archives and DLC packs"
 formats_status = "ok"
 formats = "textures · models · audio · animations · metadata · text tables · cutscenes · scripts · collisions · paths"
 
 [[extra.games]]
 name = "Red Dead Redemption 2"
 archives_status = "ok"
-archives = "RPF8 read: decryption with keys from your own game, Oodle decompression, browsing and extracting in the GUI"
+archives = "RPF8 read with keys from your own game; changes go into the replace folder of Lenny's Mod Loader (not tried in the game yet)"
 formats_status = "partial"
-formats = "textures, models (viewer, glTF export), texts, metadata, audio and animations (read-only)"
+formats = "textures (view, replace same size), models (viewer, glTF export), texts, metadata, audio, animations, particles and the map in 3D"
 
 [[extra.games]]
 name = "GTA VI"
@@ -231,8 +294,8 @@ text = "Supports GTA V Enhanced, GTA VI can be explored. OpenIV's last release, 
 
 [[extra.reasons]]
 icon = "↩️"
-title = "Undo everything"
-text = "Preview what an `.oiv` changes, undo any edit, uninstall packages."
+title = "Undo"
+text = "Preview what an `.oiv` changes, undo edits in archives, uninstall packages."
 
 [[extra.reasons]]
 icon = "✅"
@@ -278,7 +341,7 @@ edge = "openrage"
 [[extra.compare]]
 feature = "Other games"
 openiv = "GTA IV, EFLC, Max Payne 3"
-openrage = "RDR2 archives, textures, models, texts, metadata, audio and animations; GTA IV archives, textures, models, texts, placements and cutscenes; GTA VI read-only (preview)"
+openrage = "RDR2 archives, textures, models, texts, metadata, audio, animations and map; GTA IV archives, textures, models, texts, placements and cutscenes; GTA VI read-only (preview)"
 edge = "openiv"
 
 [[extra.compare]]
@@ -289,13 +352,13 @@ openrage = "Yes, same layout"
 [[extra.compare]]
 feature = "`.oiv` packages"
 openiv = "Install"
-openrage = "Install, preview, uninstall"
+openrage = "Install, preview, uninstall, create"
 edge = "openrage"
 
 [[extra.compare]]
 feature = "Undo"
 openiv = "No"
-openrage = "Every change"
+openrage = "Changes in archives and the mods folder"
 edge = "openrage"
 
 [[extra.compare]]
@@ -307,13 +370,18 @@ edge = "openrage"
 [[extra.compare]]
 feature = "Model export"
 openiv = "openFormats"
-openrage = "glTF (Blender)"
+openrage = "glTF (Blender) and openFormats"
 
 [[extra.compare]]
 feature = "Model import"
 openiv = "Yes"
 openrage = "OBJ into GTA V Enhanced props and vehicle bodies (preview)"
 edge = "openiv"
+
+[[extra.compare]]
+feature = "Sound import"
+openiv = "WAV, openFormats"
+openrage = "WAV, openFormats (GTA V, not streamed audio)"
 
 [[extra.compare]]
 feature = "Cutscenes"

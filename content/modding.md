@@ -1,12 +1,26 @@
 +++
 title = "Modding"
-description = "Change the game safely with OpenRAGE: edit mode, editing archives, textures and game text, undo and history, .oiv packages and OpenIV's mods folder."
+description = "Change the game safely with OpenRAGE: edit mode, editing archives, textures, sounds and game text, new archives, undo and history, installing and creating .oiv packages, DLC packs and OpenIV's mods folder."
 
 [extra]
 docs = true
-lead = "Every change goes to OpenIV's `mods` folder (RDR2: the replace folder of Lenny's Mod Loader), never into your game files, and every change can be undone."
+lead = "Changes to the game's archives go to OpenIV's `mods` folder (RDR2: the replace folder of Lenny's Mod Loader) unless you choose otherwise, and they can be undone."
 toc = true
 +++
+
+**ModHub** on the left of the window, or the **Mods** menu, has everything on this page in one place.
+
+| I want to … | Read |
+|---|---|
+| install a mod that came as an `.oiv` file | [OpenIV packages](#openiv-packages-oiv) |
+| install a script mod (`.asi`) | [ASI mods](#asi-mods-gta-v) |
+| change a texture, sound, model or text myself | [Edit mode](#edit-mode), then the section about it |
+| add a car without replacing one | [DLC packs](#dlc-packs-gta-v) |
+| share what I changed | [Creating a package](#creating-a-package) |
+| take something back | [Undo and history](#undo-and-history) |
+
+> [!WARNING]
+> Mods are for story mode only. Rockstar can ban accounts that join GTA Online with changed game files.
 
 ## Edit mode
 
@@ -17,17 +31,38 @@ toc = true
 
 OpenRAGE starts read-only, like OpenIV.
 
-- **Read-only → Editing** in the toolbar (or Edit → Unlock editing…) unlocks changes, once per session.
+- **Read-only → Editing** in the toolbar (or Edit → Unlock editing…) unlocks changes, once per session. While it is
+  locked, the edit buttons ask to unlock it first.
 - The bar above the list says whether you look at an original game archive or at its copy in `mods`.
-- Changing an original archive copies it to `mods` first; your game files stay untouched, unless you choose
-  [*Copy here* inside an original archive](#dropping-files).
+- Changing an original archive copies it to `mods` first; a window shows how far the copy is. The archive of the game stays
+  untouched, unless you choose [*Copy here* inside an original archive](#dropping-files) or to
+  [write into the game files](#writing-into-the-game-files).
+- Files that lie loose in the game folder, outside archives, are changed directly.
+
+### Writing into the game files
+
+Instead of the `mods` folder, changes can go straight into the game's own files. This works for every game except GTA VI,
+which is read-only. Turn it on under *Advanced options* when you unlock editing, or in **Settings → Behaviour → Mods**;
+it is kept per game. The toolbar then says *Editing game files*.
+
+A copy of each original is kept once in `mods/.openrage/originals` before its first change (Settings → Behaviour turns the
+copy off), and **History → Restore game files** puts the originals back.
+
+> [!WARNING]
+> Game updates and file checks in the launcher can undo such changes or break the game. Use the `mods` folder unless you
+> have a reason not to, and never play online with changed game files.
 
 ## Editing archives
 
 Inside an archive:
 
 - **Import…**, or drop files onto the list (see below)
-- **Replace…**, **Rename…**, **New folder…** and **Delete**
+- **Replace…**, **Rename…** (F2), **New folder…** and **Delete**; *Delete* also takes several marked files and folders at
+  once, as one step in the history
+
+In folders on disk (the game folder, the `mods` folder) the same commands work on the files there. Instead of deleting,
+OpenRAGE **moves files to the trash**: it asks first, and warns when original game files are among them. Renaming, new folders
+and the trash on disk are not in the history; restore from the system's trash.
 
 ### Dropping files
 
@@ -61,9 +96,17 @@ The archive is copied to `mods` once and then edited **in place**: new data is a
 is rewritten. A change to a 2 GB archive takes milliseconds. Changes inside nested archives rebuild just that nested
 archive.
 
+### New archives
+
+For GTA V, **File → New archive…** makes an empty `.rpf`, and **File → Pack folder into archive…** one with the content of a
+folder: subfolders become folders, and subfolders named `*.rpf` become archives inside it. In the GTA V folder the new
+archive goes to the same place below `mods` and can be undone; anywhere else it is an ordinary file. Archives for the other
+games cannot be created yet.
+
 ## Textures
 
-In a texture dictionary, **Replace…**, **Add…** and **Remove** change textures:
+Right-click a texture dictionary → **Show the contents in the file list**. There **Replace…**, **Add…** and **Remove**
+change textures:
 
 - A DDS of the same format, size and mip count only overwrites the pixels.
 - Anything else rebuilds the dictionary from its original structures.
@@ -92,6 +135,31 @@ openrage verify --textures --rebuild           # also edits every model's textur
 **Checked** on GTA V Enhanced: in each of 60,257 models with textures, a texture written over itself leaves the file
 byte for byte, and a texture four times as large (fitting in 10,170 models) and an added one read back with every
 other texture, mesh, shader and bone unchanged. GTA V Legacy uses the same structures and is covered by tests only.
+
+## Sounds (GTA V)
+
+Sounds in an audio container (`.awc`) can be replaced, added and deleted. Take WAV files, or an `.oac` with its folder of
+WAVs, as OpenIV's *Export to openFormats* writes it.
+
+1. Unlock editing.
+2. Double-click the `.awc`. In the audio player, pick a sound and use **Edit → Replace the selected track…**,
+   **Import…** or **Delete the selected track** (also with a right-click).
+3. A window lists each sound with its old and new length, sample rate and codec, before anything is written.
+
+You can also drop the files onto the `.awc` in the file list, or use **Replace…** on it.
+
+- **Which sound a WAV goes to:** the one it is named after (its name or its number, as in OpenRAGE's and OpenIV's
+  exports), otherwise the selected one. *Import…* adds a WAV with a new name as a new sound. The game only plays sounds
+  that its audio data (`.rel`) names, and OpenRAGE cannot change that yet.
+- **Delete:** at least one sound has to stay.
+- WAVs must be **mono** (one channel), with 8, 16, 24 or 32 bit. The sound is stored as PCM or ADPCM.
+- **Export to openFormats…** on an `.awc` writes the `.oac` with its WAVs, to edit and bring back.
+
+**Not possible yet:** streamed audio (music, radio, cutscenes), and the sounds of Red Dead Redemption 2 and GTA VI. They can
+be played and saved.
+
+**Checked:** two containers exported by OpenIV were imported back over the originals: one came out byte for byte the same in
+its sounds, the other with the same order, loops and animations but newly compressed sound. **Not checked in the game.**
 
 ## Models (preview)
 
@@ -145,7 +213,7 @@ How it works:
 OpenIV's text formats go both ways: export a model or texture dictionary, edit the text files or textures (in a text
 editor, a script or a tool that reads openFormats), and import them back.
 
-- **In the explorer:** right-click a `.ydr`, `.yft`, `.ydd` or `.ytd` → **Export openFormats…** and choose a folder.
+- **In the explorer:** right-click a `.ydr`, `.yft`, `.ydd` or `.ytd` → **Export to openFormats…** and choose a folder.
   To bring the files back, unlock editing, right-click the same file → **Import openFormats…** and pick the `.odr`,
   `.oft` or `.otd`. The change goes into the `mods` folder and is one entry in **History**.
 - **From the command line:** `openrage export-openformats x64i.rpf/levels/gta5/props/…/prop_x.ydr -o out/`, then
@@ -218,18 +286,35 @@ The import keeps that:
 
 ## Undo and history
 
-Every change is recorded in `mods/.openrage/journal`.
+Changes to files are recorded in `mods/.openrage/journal`.
 
 - **Undo** (Ctrl+Z) reverts changes step by step, back to the original files. OpenIV has no undo.
-- **History** lists every change and installed package; it can open in its own window (View menu).
+- **History** (Ctrl+H) lists every change and installed package in its own window; *View → History in its own window*
+  switches to the file list instead.
+- **Restore game files** in the history puts back the originals of archives that were
+  [changed in place](#writing-into-the-game-files).
 
 ## OpenIV packages (.oiv)
 
 ### Installing
 
-**Install .oiv…** (or `openrage-gui package.oiv`) shows the package — name, author, description — and exactly what
-installing it would change, before anything is written. Changes go to `mods`; new loose files such as `.asi` plugins
-go to the game folder, where loaders expect them.
+**Install package (.oiv)…** (Ctrl+O, in ModHub and in the Mods menu), dropping the file on the window, or
+`openrage-gui package.oiv` opens the package in a window of its own. Nothing is written until you press **Install**.
+
+{{ <shot image="oiv-install.png" alt="The window that installs an OIV package: a banner says it is ready, below it the files it adds and replaces, sorted by archive" /> }}
+
+- The **banner** at the top says whether the package can be installed, and if not, why.
+- **Overview** shows the author, the description, how many files change and where they go.
+- **Changes** lists every file, grouped by archive: added, replaced, edited or deleted.
+- **Problems** explains what stops the installation, and notes that do not. A file the package expects but your game lacks
+  usually means that it was made for another version of the game. *Show technical details* has the exact messages.
+
+Changes go to `mods`; new loose files such as `.asi` plugins go to the game folder, where loaders expect them. Afterwards
+the window says what was installed and how to take it back. If something fails, it says whether anything was already
+written.
+
+Edits that remove or replace an XML entry your game does not have (many packages clean up after their own older versions)
+are skipped with a note. An edit that should add something to a place that does not exist still stops the installation.
 
 ### What is supported
 
@@ -255,10 +340,47 @@ carry, such as the unused fourth number of a 3D vector.
 
 Every installed package can be **uninstalled** from **History** (or `openrage oiv uninstall`). OpenIV cannot do that.
 
+### Creating a package
+
+**Create OIV package…** (ModHub or the Mods menu) puts your changes into one `.oiv` file that others install with OpenRAGE
+or OpenIV. It goes step by step:
+
+1. **Source:** *My changes in the mods folder*, or *A folder laid out like the game* (`update/update.rpf/common/data/x.meta`
+   goes into `common/data` of `update.rpf`).
+2. **Changes:** choose which of your changes go in. Packs you added to `dlclist.xml` are written as additions, so the list
+   of the person who installs it keeps its other entries.
+3. **Details:** name, version, author, a description and an icon.
+4. **Summary**, then **Save package…**
+
+On the command line: `openrage oiv export` and `openrage oiv pack`. Packages made this way were installed again with
+OpenRAGE in tests; installing them with OpenIV has not been tried.
+
 ### Not supported yet
 
 `<pso>` edits of metadata in resource form (`RSC7` `.ymt` files such as ped variations) are refused with an
 explanation; only PSO files can be edited that way. `<defragmentation>` is skipped, as it only saves disk space.
+
+## DLC packs (GTA V)
+
+A DLC pack is an archive (`dlc.rpf`) that the game loads in addition to its own files, the way Rockstar ships its updates.
+Add-on vehicles in a pack of their own replace nothing and are easy to remove again.
+
+**New DLC pack…** (ModHub, File or Mods menu) builds one in a few steps:
+
+{{ <shot image="dlc-pack.png" alt="The wizard for a new DLC pack, at the step that asks what goes into the pack: add-on vehicles are chosen" /> }}
+
+- **Name:** lowercase letters, digits and `_`, e.g. `my_cars`.
+- **Kind:** an *empty skeleton*, *add-on vehicles* (`vehicles.meta`, `carcols.meta`, `handling.meta` … with their `.yft`
+  and `.ytd`), or *models, textures and maps*.
+- **Content:** the folder with your files. OpenRAGE puts each file where the game's own packs keep it and shows the list.
+- **Options:** where the pack goes: *into the game* (`mods/update/x64/dlcpacks/<name>/dlc.rpf`, added to `dlclist.xml` so
+  the game loads it), *into a folder*, or *as a package (.oiv) to share*. The load order decides which pack wins when two
+  change the same file.
+
+In the game, the pack and its entry in `dlclist.xml` are one step in the history: one **Undo** takes both back. On the
+command line: `openrage dlc new`.
+
+**Not checked in the game:** the packs were checked with OpenRAGE's own reader and installer only.
 
 ## ASI mods (GTA V)
 
@@ -301,9 +423,10 @@ list says so. **Download and install** fetches what is missing from its authors'
 Neither comes with OpenRAGE. The files go into the game folder as one step in **History**, so **Undo** removes them
 again; a file that is already there is left alone. ✕ hides the hint for that game.
 
-### Mods overlay
+### Preview with mods
 
-**Mods** in the toolbar shows the game the way it sees itself:
+**Preview mods** in the toolbar (or *Preview with mods* in ModHub and the Mods menu) shows the game the way it sees itself.
+It only changes this view, not the game:
 
 | Mark | Meaning |
 |---|---|
@@ -318,5 +441,5 @@ Inside a modded archive every folder is compared with the original: entries are 
 
 ### All changes at once
 
-**Changes** lists every difference of all mods across nested archives — including complete copies of game archives that
+**Compare mods** lists every difference of all mods across nested archives — including complete copies of game archives that
 contain no change at all and can simply be deleted.

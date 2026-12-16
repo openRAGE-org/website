@@ -13,15 +13,29 @@ Changing files is described in [Modding](@/modding.md).
 
 ## Textures
 
-Texture dictionaries (`.ytd`) open like folders: double-click one to list its textures with size, format and mip levels.
+Double-click a texture dictionary (`.ytd`) to open the texture window. The loose `.dds` files and the textures of particle
+dictionaries (`.ypt`) are shown too.
 
-### View and export
+{{ <shot image="textures.png" alt="The texture window with the textures of a car: the list on the left, the picked texture large on the right" /> }}
 
-- Selecting a texture shows it in the preview; selecting a `.ytd` previews its first texture.
-- **Extract…** writes DDS files exactly like OpenIV and CodeWalker (DX10 headers for BC7 and other modern formats).
-- **Save PNG…** writes images.
-- **Export openFormats…** on a `.ytd` writes it as OpenIV's `.otd` with a `.dds` and `.otx` per texture.
-- With nothing selected, the whole dictionary is exported into a folder named after it.
+### The texture window
+
+- The list on the left has every texture with its size, format and mip levels, and a search field. The arrow keys go through
+  it.
+- **View** shows one texture large or all side by side. *Original size* and *Alpha background* change how it is drawn.
+- **Export all textures** and **Export selected** save them *as DDS* or *as PNG*.
+- **Show in the file list** lists the textures in the main window, where you can
+  [replace, add and remove](@/modding.md#textures) them.
+
+### Export
+
+- **DDS** keeps the game's own format and all mip levels, written like OpenIV and CodeWalker do (DX10 headers for BC7 and
+  other modern formats).
+- **PNG** is an ordinary picture of the largest level.
+- **Export to openFormats…** (right-click a `.ytd`) writes OpenIV's `.otd` with a `.dds` and `.otx` per texture.
+
+The entries are in the right-click menu of every texture and dictionary, for several files at once too
+([Extracting and exporting](@/guide.md#extracting-and-exporting)).
 
 ### Supported layouts
 
@@ -39,19 +53,22 @@ rotate, scroll to zoom.
 
 ### Complete models
 
-- **Vehicles** come with their wheels on every wheel bone and their liveries.
+- **Vehicles** come with their wheels on every wheel bone, in the first colours the game gives them, and with their
+  liveries. Both can be [changed](#colours-and-liveries).
 - **Vehicle mods** (tuning parts: bonnets, bumpers, spoilers, …) from the vehicle's `<name>_mods.rpf` archives are
   listed under **Parts** as *Mods: bonnet*, *Mods: spoiler* …, hidden at first, each on the bone the game's
   `carcols` files put it on. Showing one does not hide the original part it replaces; hide that yourself. The parts
   also open on their own (`sultan_hood_1.yft`).
 - **Peds** are put together from their components (head, hair, upper body, legs, accessories), the first variant of each.
-- **Textures** come from the model itself, the `.ytd` next to it (`adder.ytd`, `adder+hi.ytd`) and, for vehicles,
-  `vehshare.ytd`.
+- **Textures** come from the model itself, the `.ytd` next to it (`adder.ytd`, `adder+hi.ytd`) and the dictionaries the
+  game's data names for it, such as `vehshare.ytd` for vehicles. The viewer's **Textures** tab lists them.
 
 ### The viewer window
 
-Double-click a model to open it in the viewer. It renders on the GPU (Vulkan, DirectX 12, Metal or OpenGL) with a
-software fallback. The controls follow OpenIV's viewer; **F1** shows all of them on a help page in the window.
+Double-click a model to open it in the viewer. It is drawn by the graphics card (Vulkan, DirectX 12, Metal or OpenGL), or
+slowly by the processor when there is none; a notice says so. **F1** shows all keys on a help page in the window.
+
+{{ <shot image="model-viewer.png" alt="A sports car in the 3D viewer, with the switches for what is shown and the panel with its colours and materials" /> }}
 
 | Keys | What they do |
 |---|---|
@@ -61,49 +78,78 @@ software fallback. The controls follow OpenIV's viewer; **F1** shows all of them
 | Shift · Ctrl (held) | Faster · slower |
 | R or double-click | Back to the first view |
 | **C** (or F) | Orbiting or flying camera |
+| **F2** (or I) | Show or hide the panel |
 | H (held) | Hides the buttons on the picture |
 | Esc | Closes the help, then the window |
 
-The buttons on the right of the picture switch what is drawn; each has a key:
+**Show** switches what is drawn; each entry has a key:
 
-| Button | Key | Shows |
+| Entry | Key | Shows |
 |---|---|---|
-| **Camera** | C | orbiting or flying camera |
+| **Geometry** | G | the shaded model (off: only edges, points, bounds or skeleton) |
 | **Edges** | T | the edges of the faces over the model |
 | **Points** | P | the vertices as points |
-| **Geometry** | G | the shaded model (off: only edges, points, bounds or skeleton) |
-| **Bounds** | B | the collision model in solid grey, from a `.ybn`/`.wbn` of the same name or the one inside a GTA V `.ydr`/`.yft` |
+| **Bounds** | B | the collision model, from a `.ybn`/`.wbn` of the same name or the one inside a GTA V `.ydr`/`.yft` |
 | **Skeleton** | K | the bones in their rest pose |
-| **Detail** | L | the next level of detail (GTA V); the label names the level the model really has |
-| **Grid** | | a floor grid through the origin (cells sized to the model) and the X, Y and Z axes in red, green and blue; the choice is kept |
+| **Fly camera** | C | the flying camera |
+| **Less detail** | L | the next level of detail (GTA V) |
 
-**Details (F2)** at the top (or **I**) shows and hides the panel beside the picture. Its tabs:
+The bar at the bottom of the picture sets the **shading** and the **background**; both are kept for the next model:
+
+| Shading | Good for |
+|---|---|
+| **Standard**, **Studio** | looking at the model, lit plainly or like a photo studio |
+| **Unlit** | the textures alone |
+| **Clay**, **Normals**, **UV** | checking the shape, the surface directions and how textures lie on it |
+
+The box in the corner counts polygons, materials and bones, and the axes at the bottom right show which way is up (Z).
+The buttons at the top show the grid, reset the view, and open the help, the export and the panel. Right-click
+the picture to look from the front, the side or above.
+
+### The panel
+
+**Details (F2)** shows and hides the panel beside the picture; OpenRAGE remembers the choice. Tabs with nothing to show
+are left out.
 
 | Tab | What it does |
 |---|---|
 | **Details** | Type, size, version, parts shown, meshes, vertices, triangles and how many shaders have textures |
-| **Parts** | Show or hide groups (body, wheels, ped components and their variants) or single parts |
-| **Materials** | Every shader with a readable name; hide it or give it a colour — paint the car |
-| **Animation** | Play clips from clip dictionaries: search, play, scrub, speed, loop |
+| **Parts** | Show or hide groups (body, wheels, ped components and their variants) or single parts; RDR2 outfits |
+| **Materials** | Colours and liveries of vehicles; every shader with a readable name, to hide it or give it a colour |
+| **Textures** | The textures the model uses and where they come from; those that were not found are counted |
+| **Animation** | Play clips: those the game links to the model, or any other you search for |
 
-Under the picture, **+ Add texture** puts the textures of a `.ytd` or `.dds` on the shown model, for models whose
+Under **Materials**, **+ Add texture** puts the textures of a `.ytd` or `.dds` on the shown model, for models whose
 textures are elsewhere; they are listed under **Added textures** and can be removed one by one.
-The top left corner shows the frame rate, polygons, vertices, parts, materials, level of detail and bones.
 
-The compass shows the game's X/Y/Z axes; click a letter to look along that axis.
+### Colours and liveries
+
+For GTA V vehicles, the **Materials** tab has two lists:
+
+- **Colours:** the colour combinations the game uses for this vehicle, each with its body, second and rim colour. Pick one,
+  or click the colour of a single material to paint it yourself.
+- **Livery:** for vehicles with two or more liveries, such as `ambulance` or `police3`.
+
+They only change what the viewer shows and exports, not the game.
 
 ### Export
 
-**Export glTF…** writes a binary glTF 2.0 file (`.glb`) with one node per shown part and the textures embedded.
-Blender and most other 3D tools open it directly. Several models at once: select them and use *Extract as → Models as
-glTF…* (see [Extracting](@/guide.md#extracting)).
+**Export…** opens a window with two choices:
+
+- **3D model:** a binary glTF 2.0 file (`.glb`) with one node per shown part. Blender and most other 3D tools open it
+  directly. You choose whether hidden parts, the skeleton, the textures, the material colours and the collision model (as
+  a second file) go along.
+- **Picture of the view:** a PNG as shown, or in 1920 × 1080, 2560 × 1440 or 3840 × 2160, transparent around the model.
+
+Right-click a model in the file list → **Export to glTF…** exports it without opening the viewer. For several models at
+once, see [Extracting and exporting](@/guide.md#extracting-and-exporting).
 
 - Vehicle wheels carry the body's tyre material; interior textures come from the shared interior dictionaries.
 - The games' vertex colours are not a surface colour (baked light and masks), so they are stored as the custom
   attribute `_RAGE_COLOR` instead of `COLOR_0`, which viewers would multiply into the texture.
 - Surfaces the game draws at run time (dials, screens) have no texture.
 
-**Export openFormats…** (right-click a `.ydr`, `.yft`, `.ydd` or `.ytd`) writes OpenIV's text formats: `.odr`
+**Export to openFormats…** (right-click a `.ydr`, `.yft`, `.ydd` or `.ytd`) writes OpenIV's text formats: `.odr`
 (drawable), `.oft` (fragment), `.odd` (drawable dictionary) or `.otd` (texture dictionary), with the meshes (`.mesh`),
 the skeleton (`.skel`) and the textures (`.otx` with a `.dds` each) in a folder named after the file. Every shader with
 its parameters, every detail level, every geometry with all its vertex data (positions, bone weights, colours, all
@@ -115,19 +161,35 @@ texture coordinates, tangents) is in there, readable and editable as text, and t
 Clip dictionaries (`.ycd`) show what they animate (peds, vehicles, objects) and a list of fitting models, ranked by the
 bones they share with the clips. Click one, or double-click the file, to open it in the viewer with the animation playing.
 
-In the viewer, peds, vehicles (convertible roofs, doors, …) and props play clips; search for a dictionary such as
-`move_m@generic`. Skinning runs on the GPU.
+{{ <shot image="ped-animation.png" alt="A pedestrian in the 3D viewer playing a walking animation, with the list of clips in the panel" /> }}
+
+The viewer's **Animation** tab lists the animations that the game's own data links to a model, each with where the link
+comes from:
+
+- **Peds:** their clip dictionary and their sets for moving, strafing, gestures and injuries; the default one is opened.
+- **Vehicles:** the roof of convertibles. Doors and wheels are moved by the game itself, so other vehicles have no clip.
+- **Props:** the clip dictionary of their archetype, for example a windmill's.
+
+For anything else, search for a dictionary such as `move_m@generic`. Red Dead Redemption 2's peds and animals have such links
+too, though some point to files OpenRAGE does not find yet. For GTA IV and GTA VI these links are not read.
 
 ## Audio
 
-Audio containers (`.awc`) open like folders: effects and dialogue list their sounds, music and radio show one
-multi-channel stream.
+Double-click an audio container (`.awc`) to open the audio player. Effects and dialogue list their sounds; music and radio
+are one multi-channel stream.
+
+{{ <shot image="audio-player.png" alt="The audio player with the list of sounds in a container and the controls for playing them" /> }}
 
 ### Play and save
 
-- Selecting a sound shows its waveform, length, sample rate and codec.
-- **Play** (or double-click, or Space) plays it; clicking the waveform jumps.
-- **Save WAV…** and **Extract…** write 16-bit `.wav` files, like OpenIV.
+- **Space** plays and pauses, the arrow keys go to the previous and next sound, and a click on the bar jumps.
+  The preview beside the file list shows a sound's waveform; click into it to jump there.
+- **Options** sets whether playing starts when a file is opened, whether the next sound follows, and whether the hash of the
+  names is shown.
+- **Export → Export all as WAV…** or *Export the selected track as WAV…* writes 16-bit `.wav` files, like OpenIV. In the
+  file list, right-click → **Export to WAV…** does it without opening the player, and **Export to openFormats…** writes
+  OpenIV's `.oac` (GTA V, not for streams).
+- **Edit** replaces, adds and deletes sounds in GTA V: see [Sounds](@/modding.md#sounds-gta-v).
 
 ### Audio data (`.rel`)
 
@@ -151,6 +213,8 @@ audio encryption. The audio key comes from the key blob used during setup.
 
 ## Metadata (XML)
 
+{{ <shot image="xml-view.png" alt="A map placement file in the metadata window: its structure as a tree and the values beside it" /> }}
+
 Map placements (`.ymap`), archetypes (`.ytyp`), `.ymt`, manifests (`.ymf`), cutscenes (`.cut`) and `.pso` files show
 as XML, formatted like CodeWalker's export. Double-click (or **Show as XML**) opens a window with two views.
 Files that are XML text already (`handling.meta`, `vehicles.meta`, `.xml`, …) open in the same window.
@@ -169,14 +233,14 @@ its hash is written.
   known unit say so (`lodDist` in metres, positions as x, y, z).
 - **Links:** a value that names another file (a model, a texture, clip or physics dictionary, a map or archetype file)
   has *Open*: the model opens in the viewer, the dictionary in the main window, the map in 3D. The context menu also
-  has *Show in folder* and *Search for this name*.
+  has *Go to its folder* and *Search for this name*.
 - **Lists as tables:** a list of structures of one type offers *Show as table*, with a column per field, sorting by a
   click on a header and a filter.
 
 ### XML
 
 The XML with syntax colours and line numbers. **Open as text** shows converted XML in the text editor for copying;
-for XML text files the button reads **Edit as text** and opens the file itself for editing. **Export XML…** saves
+for XML text files the button reads **Edit as text** and opens the file itself for editing. **Export to XML…** saves
 `name.ymap.xml`.
 
 ### Names and encodings
@@ -187,17 +251,29 @@ for XML text files the button reads **Edit as text** and opens the file itself f
 
 ## Maps
 
-**Tools → Map of the game (3D)…** shows the world around the camera for GTA V, Red Dead Redemption 2, GTA IV and
-GTA VI: fly through it and the surroundings load as you go, the ground first, then the nearest objects. GTA VI also
+**World map** on the left (or **Tools → Map of the game (3D)…**) shows the world around the camera for GTA V, GTA IV, Red Dead
+Redemption 2 and GTA VI: fly through it and the surroundings load as you go, the ground first, then the nearest objects. GTA VI also
 shows its far areas from the start.
 
-The **View** panel beside the picture sets the time of day, the brightness, the sea, the field of view and how far
-objects are drawn in detail. Under **Load as well** (GTA V and RDR2) parts of the world that are not loaded at first
-can be switched on:
+{{ <shot image="world-map.webp" alt="The hills of Los Santos in the map window, with the View panel for shading, time of day and water" /> }}
 
-- **Interiors**, by the update they came with: the base game, then each DLC pack.
-- **GTA V:** North Yankton, Cayo Perico and the aircraft carrier, each on its own. Switching one on flies there,
-  switching it off flies back to the main map.
+> [!NOTE]
+> The map view is a beta: parts can be missing, overlap or look different from the game. There are no shadows.
+
+**F** switches between turning around the map and flying. While flying, W A S D move, Q and E go down and up, Shift is
+faster, dragging looks around and the mouse wheel sets the speed.
+
+**View** at the top shows the panel beside the picture, with:
+
+- **Shading:** *Standard*, *Realistic* (sun glints and reflections of the sky), or *Unlit*, *Clay*, *Normals* and *UV* to
+  check surfaces;
+- **Time of day** and brightness, **Water**, and the **Camera** with its field of view and how far objects are drawn in
+  detail;
+- **Levels of detail:** as in the game, only close or only distant models, or every model coloured by its level;
+- **Load as well** (GTA V and RDR2): parts of the world that are not loaded at first:
+  - *Interiors*, as a group that folds out: the base game's, then each DLC pack's;
+  - GTA V's *North Yankton*, *Cayo Perico* and *aircraft carrier*, each on its own. Switching one on flies there,
+    switching it off flies back to the main map.
 
 The models of the map keep only the textures they show, at a limited size, so even a dense city stays within a few
 gigabytes of memory. The first time a game's map is opened (and once after an update of OpenRAGE that changes it),
@@ -207,8 +283,8 @@ A map placement file (`.ymap`) opens in the metadata window with **Show in 3D**:
 model and textures, interiors included.
 
 - The detailed objects of an area are in its `…_strm_N.ymap` files; the others hold distant stand-ins.
-- The list on the right names every model with how often it is placed, to show or hide it.
-- **Export glTF…** writes the shown objects as one `.glb` scene.
+- The **Objects** tab names every model with how often it is placed, to show or hide it.
+- **Export…** writes the objects as one `.glb` scene, or a PNG of the view.
 
 ## Cutscenes
 
@@ -239,12 +315,16 @@ and without lights.
 | Recordings (`.yvr`, `.ywr`) | Routes cars drive and people walk in missions, with start and end |
 | Nav meshes (`.ynv`) | Where peds can walk, coloured by ground, pavement, road, water, interiors, tracks, slopes |
 
+{{ <shot image="nav-mesh.png" alt="A nav mesh shown in 3D, coloured by kind of ground, with the list of kinds beside it" /> }}
+
 All open in the viewer. The **Materials** tab hides or recolours each kind; collisions export to glTF.
 
 ## Particles
 
 Particle dictionaries (`.ypt`) list their effects (such as `bul_gravel_heli`), emitters and particle rules. Their
-models — debris, shells, bottles — show side by side; double-click the file to browse its textures.
+models — debris, shells, bottles — show side by side; double-click the file to browse its textures, or export them with
+right-click → **Export to PNG…** or **Export to DDS…**. Red Dead Redemption 2's dictionaries show the names of their
+effects and rules, not yet their textures and models.
 
 ## Scripts
 
@@ -257,7 +337,7 @@ OpenRAGE ships none.
 ## Scaleform movies and videos
 
 - **Scaleform movies** (`.gfx`, menus and HUD) show their size, frame rate, exported symbols and images.
-  **Export as SWF…** turns one into a Flash file for tools such as JPEXS or Ruffle.
+  **Export to SWF…** turns one into a Flash file for tools such as JPEXS or Ruffle.
 - **Bink videos** (`.bik`) show size, frame rate, length and audio tracks, and with FFmpeg installed a frame from the
   middle. Double-click plays the video in your video player (VLC, mpv, …).
 
@@ -271,4 +351,4 @@ OpenRAGE ships none.
 
 - **Game text** (`.gxt2`) opens in the text editor in OpenIV's `.oxt` form: one `0xHASH = text` line per string.
 - **Audio name tables** (`.nametable`) show one name per line; `.ugc` files open as JSON.
-- **Export as text…** writes `.oxt` or `.txt`. Saving back is described in [Modding](@/modding.md#text-files-and-game-text).
+- **Export to text…** writes `.oxt` or `.txt`. Saving back is described in [Modding](@/modding.md#text-files-and-game-text).

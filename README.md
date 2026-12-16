@@ -13,7 +13,8 @@ Source of <https://openrage.dev>, built with [Zola](https://www.getzola.org) (on
 | Licence data | `crates/openrage-app/src/third_party_licenses.json` in the main repository (copied to `data/` at build time) |
 
 Markdown supports GitHub-style alerts (`> [!NOTE]`, `> [!WARNING]`) and `{{ <downloads /> }}` for the
-download buttons of the latest release.
+download buttons of the latest release. `{{ <shot image="name.png" alt="What it shows" /> }}` puts a picture from
+`static/images/` into a page; a click enlarges it.
 
 ## Preview locally
 

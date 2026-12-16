@@ -421,6 +421,9 @@ details.more[open] summary { margin-bottom: 1rem; }
 /* Markdown content */
 .hero .lead p { margin: 0; }
 .notice p { margin: 0.2rem 0; }
+.doc-shot { margin: 1.25rem 0 1.5rem; }
+.doc-shot a { display: block; cursor: zoom-in; }
+.doc-shot img { border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .prose table { display: block; overflow-x: auto; }
 .prose table code { white-space: nowrap; }
 .prose blockquote {

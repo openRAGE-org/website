@@ -37,3 +37,10 @@
 </div>
 <p class="linux-sums">Checksums: <a data-release="sums" href="{{ releases }}/latest">SHA256SUMS.txt</a> · <a href="{{ releases }}">All releases</a></p>
 {% endcomponent linux_downloads %}
+
+{#- Screenshot in a documentation page, enlarged on click: {{ <shot image="modhub.png" alt="…" /> }}
+    The file lies in static/images/; its size is read from it. -#}
+{% component shot(image: string, alt: string) %}
+{%- set meta = get_image_metadata(path="static/images/" ~ image) -%}
+<p class="doc-shot"><a class="zoom" href="{{ get_url(path="images/" ~ image) }}" data-caption="{{ alt }}"><img src="{{ get_url(path="images/" ~ image) }}" width="{{ meta.width }}" height="{{ meta.height }}" loading="lazy" alt="{{ alt }}"></a></p>
+{% endcomponent shot %}

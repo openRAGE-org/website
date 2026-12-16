@@ -4,13 +4,13 @@ description = "Red Dead Redemption 2 in OpenRAGE: setting up the keys from your 
 
 [extra]
 docs = true
-lead = "Explore and mod RDR2 with keys from your own game. Changes go into the replace folder of Lenny's Mod Loader, never into the game's archives."
+lead = "Explore and mod RDR2 with keys from your own game. Changes go into the replace folder of Lenny's Mod Loader unless you choose otherwise."
 toc = true
 +++
 
 ## Setup
 
-RDR2's keys are set up on the **command line** for now; after that you browse the game in the GUI. It takes three steps.
+RDR2's keys are set up once on the **command line**. After that you only use the window.
 
 ### 1. Get the keys
 
@@ -35,21 +35,22 @@ openrage rdr2-keys --file secrets.bin "/path/to/Red Dead Redemption 2"
 
 The keys are stored in OpenRAGE's config folder (`rdr2.keys`).
 
-### 2. Find the file names
+### 2. Add the game
 
-RDR2 archives store only a hash of each file name. Let OpenRAGE search the game's own files for matching names once
-(about 7 minutes, cached):
+In the window: **File → Switch game… → Add a game…** and choose the RDR2 folder.
+
+### 3. Wait for the file names once
+
+RDR2 archives store only a hash of each file name. The first time you open the game, OpenRAGE searches the game's own
+files for matching names. This takes about 7 minutes and runs in the background, with its progress in the status bar;
+you can stop it, and it starts again the next time. The result is kept.
+
+About 44 % of all names are found, including nearly all models, clip sets and particle files; the rest show as
+`hash/XXXXXXXX.ext`. The command line can do the same, and add names from a text file with `--import <list>`:
 
 ```
 openrage rdr2-names "/path/to/Red Dead Redemption 2"
 ```
-
-This finds about 44 % of all names, including nearly all models, clip sets and particle files; the rest show as
-`hash/XXXXXXXX.ext`. `--import <list>` adds names from a text file.
-
-### 3. Add the game
-
-In the GUI: **File → Switch game… → Add a game…** and choose the RDR2 folder.
 
 ### Supported versions
 
@@ -68,8 +69,8 @@ Only the Steam version of 2 April 2024 is known so far; other versions report wh
 | Map | the whole world | fly through it in 3D, with interiors on demand ([Maps](@/viewers.md#maps)) |
 | Audio | `.awc` | play, save WAV |
 | Texts | `.yldb` | view |
-
-The search index is not available for RDR2 yet.
+| Particles | `.ypt` | summary with the names of effects and rules |
+| Search | names and hashes; text of plain files | the whole game, once the index is built |
 
 ## Archives
 
@@ -87,7 +88,8 @@ openrage --game "/path/to/Red Dead Redemption 2" ls levels_1.rpf/levels/rdr3
 
 RDR2 has no OpenIV.asi. Its mods are loaded by **[Lenny's Mod Loader](https://www.rdr2mods.com/downloads/rdr2/tools/76-lennys-mod-loader-rdr/)**
 (LML), and OpenRAGE writes for it: its **replace folder** loads `lml/replace/<archive>/<path>` in place of the file
-`<path>` inside the game's `<archive>.rpf`. The game's archives are never changed. Install LML (with its
+`<path>` inside the game's `<archive>.rpf`. The game's archives stay as they are, unless you choose to
+[write into the game files](@/modding.md#writing-into-the-game-files). Install LML (with its
 `vfs.asi`) to see the changes in the game.
 
 | You change | OpenRAGE writes |
@@ -101,7 +103,7 @@ RDR2 has no OpenIV.asi. Its mods are loaded by **[Lenny's Mod Loader](https://ww
   rename a file of the game's own archives.
 - **Undo** and **History** work as for GTA V; the journal is in `lml/replace/.openrage`.
 - **Names:** LML finds a replacement by the file's real path, so files that show only as `hash/XXXXXXXX` cannot be
-  replaced at the top of an archive (inside nested archives they can). Run `rdr2-names` first; OpenRAGE also tries the
+  replaced at the top of an archive (inside nested archives they can). OpenRAGE also tries the
   `x64/…` form of every name it found, which names most files of the `update_*.rpf` archives. Names given to new or
   renamed entries are kept in `lml/replace/.openrage/names.txt`.
 - **Resources** (textures, models and other `RSC8` files) are replaced with an RSC8 file: *Extract…* saves resources
@@ -153,8 +155,8 @@ in a padded grid of blocks, which OpenRAGE repacks.
 ## Models
 
 Drawables, drawable dictionaries and fragments open in the viewer and export as glTF, textured. RDR2 models mostly use
-shared texture dictionaries elsewhere in the game; `rdr2-names` indexes them once (162,256 textures) so the viewer
-finds them.
+shared texture dictionaries elsewhere in the game. They are indexed once together with the file names (162,256 textures),
+so the viewer finds them.
 
 Many vehicles, weapons and props are coloured from palettes: their colour texture holds a shade, and the palette
 colour comes from a slot per vertex. OpenRAGE bakes them into ordinary textures: vehicles in the colours of their
