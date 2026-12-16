@@ -64,6 +64,16 @@ app id (`openrage`). It points at `target/release/openrage-gui`, or at the progr
 Measure speed with `--release`: a debug build optimises the dependencies but not OpenRAGE's own crates, so loading
 models, maps and textures is several times slower there.
 
+### Try out changes quickly
+
+```
+cargo live
+```
+
+builds and starts the explorer for development. It reads the windows from the `.slint` files when it starts, so after the
+first build a change takes seconds instead of minutes. After changing a window, start it again. Releases compile the
+windows in, so check the final result with a normal build.
+
 ## Reproducible build environment
 
 For the system libraries there is a container image based on Fedora's toolbx image, `dev/Containerfile`:
