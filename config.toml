@@ -24,6 +24,9 @@ external_level = "warn"
 repo = "https://github.com/Two-Play/openrage"
 releases = "https://github.com/Two-Play/openrage/releases"
 community = "https://fluxer.gg/rqEWlEQm"
+# Turnstile site key of the feedback form (public). Empty: the page says that the form is not open yet.
+# Setup: worker/README.md
+feedback_sitekey = ""
 
 # Documentation sidebar: groups of pages, in order.
 [[extra.docs]]
