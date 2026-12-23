@@ -9,6 +9,7 @@ Source of <https://openrage.dev>, built with [Zola](https://www.getzola.org) (on
 | New page | add `content/<name>.md` with `title` and `description` in the front matter |
 | Layout | `templates/` |
 | CSS, theme toggle, release links | `static/` |
+| Feedback form | `content/feedback.md`, `templates/feedback.html`, `static/feedback.js`; the Cloudflare Worker that receives it is in [`worker/`](worker/README.md) |
 | Screenshots | `static/images/` (the main repository keeps its own copies for its README) |
 | Licence data | `crates/openrage-app/src/third_party_licenses.json` in the main repository (copied to `data/` at build time) |
 

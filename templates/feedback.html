@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{#- The feedback form (content/feedback.md). It is sent to the worker in worker/. -#}
+
+{% block main %}
+<main id="main" class="doc">
+  <div class="wrap">
+    <header class="doc-head">
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.extra.lead }}</p>
+    </header>
+    <div class="doc-grid">
+      <article class="prose">
+        {%- if config.extra.feedback_sitekey %}
+        <noscript><p>The form needs JavaScript. You can also write to us in the <a href="{{ get_url(path='@/community.md') }}">community</a>.</p></noscript>
+        <form class="feedback" data-feedback action="/api/feedback" method="post" hidden>
+          <fieldset class="kinds">
+            <legend>What is it about?</legend>
+            <label><input type="radio" name="kind" value="bug" required checked> Something does not work</label>
+            <label><input type="radio" name="kind" value="idea"> An idea</label>
+            <label><input type="radio" name="kind" value="other"> Something else</label>
+          </fieldset>
+          <label class="field">Your message
+            <textarea name="message" rows="8" minlength="10" maxlength="5000" required aria-describedby="message-hint"></textarea>
+          </label>
+          <p class="hint" id="message-hint">For a bug: what did you do, what happened, and what did you expect?</p>
+          <div class="row">
+            <label class="field">Game (optional)
+              <select name="game">
+                <option value="">Please choose</option>
+                <option>GTA V Legacy</option>
+                <option>GTA V Enhanced</option>
+                <option>GTA VI</option>
+                <option>Red Dead Redemption 2</option>
+                <option>GTA IV</option>
+                <option>Not game-specific</option>
+              </select>
+            </label>
+            <label class="field">System (optional)
+              <select name="system">
+                <option value="">Please choose</option>
+                <option>Linux</option>
+                <option>Linux (Steam Deck)</option>
+                <option>Windows</option>
+                <option>macOS</option>
+              </select>
+            </label>
+            <label class="field">OpenRAGE version (optional)
+              <input name="version" maxlength="40" placeholder="0.9.0" autocomplete="off">
+            </label>
+          </div>
+          <label class="field">Contact for questions (optional)
+            <input name="contact" maxlength="200" placeholder="E-mail address or Fluxer name" autocomplete="off">
+          </label>
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="cf-turnstile" data-sitekey="{{ config.extra.feedback_sitekey }}" data-action="feedback"></div>
+          <button class="btn btn-primary" type="submit">Send</button>
+          <p class="result" role="status" tabindex="-1"></p>
+        </form>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <script src="{{ get_url(path='feedback.js', cachebust=true) }}" defer></script>
+        {%- else %}
+        <p>The form is not open yet. Until then, write to us in the <a href="{{ get_url(path='@/community.md') }}">community</a>.</p>
+        {%- endif %}
+        {{ page.content | safe }}
+      </article>
+    </div>
+  </div>
+</main>
+{% endblock main %}
