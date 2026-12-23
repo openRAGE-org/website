@@ -10,6 +10,10 @@ toc = true
 
 ## Download a release
 
+> [!IMPORTANT]
+> OpenRAGE is in beta and can still contain bugs, so keep a backup of files that matter to you. If something goes
+> wrong, please [report it](https://github.com/Two-Play/openrage/issues/new/choose).
+
 Ready-made builds for **Linux** (x86-64: AppImage, Flatpak or `.tar.gz`), **Windows** (x86-64) and, as a preview, **macOS**
 (Apple silicon) are on the [releases page](https://github.com/Two-Play/openrage/releases/latest).
 
