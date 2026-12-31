@@ -280,7 +280,8 @@ The import keeps that:
 ## Text files and game text
 
 - Text files open in the text editor. After unlocking, **Save** (Ctrl+S) writes them into `mods`, keeping encoding,
-  line endings and tabs.
+  line endings and tabs. Its find bar replaces one match or all of them at once (Ctrl+H), see
+  [Text editor](@/guide.md#text-editor).
 - Game text (`.gxt2`) and audio name tables (`.nametable`) are edited as text and converted back when saving. The
   conversion is lossless for every text table of the game.
 

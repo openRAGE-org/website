@@ -104,6 +104,24 @@ The bar on the left switches between the parts of OpenRAGE. *Collapse* at its to
 
 What each format looks like is described in [Viewing files](@/viewers.md).
 
+### Text editor
+
+The text editor numbers every line beside the text and says below it how many lines the file has (*Lines: 212*).
+
+- **Find (Ctrl+F)** at the top shows a bar above the text. Type what you are looking for: the first match is selected
+  and the bar counts them (*3 of 12*). Enter, F3 or *Next match* go to the next one, Shift+F3 or *Previous match* to
+  the one before; after the last match it starts again at the first. *Match case* tells upper and lower case apart.
+  Esc closes the bar.
+- **Replace (Ctrl+H)**, the button beside the find field, adds a field for the new text. *Replace* changes the selected
+  match and goes on to the next, *Replace all* changes every match and says how many. Finding works in every text;
+  replacing needs [edit mode](@/modding.md#edit-mode) and a file that can be changed.
+- **Undo (Ctrl+Z)** beside them takes the last replace back, a *Replace all* in one go. It reaches back one replace, and
+  only until you type in the text again: from then on Ctrl+Z undoes your typing as usual.
+- *Find…* and *Replace…* are in the right-click menu of the text as well.
+
+A replace changes the text in the window; the file changes when you
+[save](@/modding.md#text-files-and-game-text).
+
 ## Asset explorer
 
 **Vehicles**, **Weapons**, **Peds** and **Props** on the left list what GTA V (Legacy and Enhanced) knows of each, by
@@ -231,6 +249,8 @@ refresh. The other windows have right-click menus too.
 | Ctrl+, | Settings |
 | F1 | All keyboard shortcuts |
 
+In the [text editor](#text-editor), Ctrl+F, Ctrl+H, F3 and Ctrl+Z belong to its find bar.
+
 ## Search
 
 The magnifier in the toolbar (or Ctrl+F) opens the search window. Type and press Enter. A double-click on a hit
@@ -250,6 +270,10 @@ archives that changed are read again. The status bar shows how far it is, and ca
 | Text | `weapon pistol` | words in XML/META/DAT/UGC files, audio name tables and game text; all words must occur |
 
 Game text is filtered to one language, by default your system language.
+
+A file found by its text says where: after its size and type, the hit names the line with the most of the words and
+how often they occur in the file, for example *line 8 · 2 matches*. These details follow a moment after the hits
+themselves, from the top of the list down. A text that is all on one line only gets the count.
 
 ### Filters
 
