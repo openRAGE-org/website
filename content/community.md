@@ -27,6 +27,8 @@ Bugs that can be reproduced and feature requests go to
 game and its edition, your OpenRAGE version (**Help → About OpenRAGE**), your system, and the mods in your game
 folder. Mods such as ASI loaders or Script Hook can change what OpenRAGE detects.
 
+No GitHub account? Use the [feedback form](@/feedback.md).
+
 ## Contribute
 
 Code, documentation, notes on file formats and testing on your own game all help. How to build OpenRAGE is
